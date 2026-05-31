@@ -1,0 +1,498 @@
+import { BrowserRouter as Router, Routes, Route, Link, useNavigate } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { 
+  Palette, Trophy, BookOpen, Star, Menu, X, ArrowRight, Award, 
+  Sparkles, Music, Rocket, Heart, Smile, Sparkle, RefreshCw 
+} from "lucide-react";
+import { artworks, initialMissions } from "./data";
+import { Artwork, Mission, UserProfile } from "./types";
+import ArtworkDetail from "./components/ArtworkDetail";
+import CertificateGenerator from "./components/CertificateGenerator";
+import MissionsList from "./components/MissionsList";
+import QuizzesSection from "./components/QuizzesSection";
+import HistorySection from "./components/HistorySection";
+import DanceTheatre from "./components/DanceTheatre";
+import OurClasses from "./components/OurClasses";
+import ArtImage from "./components/ArtImage";
+
+// Extend the UserProfile interface to support avatars and customized setups
+interface ExtendedProfile extends UserProfile {
+  avatar: string;
+  avatarName: string;
+  favColor: string;
+  isCreated: boolean;
+}
+
+const avatarsList = [
+  { emoji: "🦊", name: "Raposa Pintora" },
+  { emoji: "🦁", name: "Leão Dançarino" },
+  { emoji: "🐼", name: "Panda do Teatro" },
+  { emoji: "🦄", name: "Unicórnio Músico" },
+  { emoji: "🐒", name: "Macaco do Circo" },
+  { emoji: "🦖", name: "Dino Rupestre" },
+  { emoji: "🦜", name: "Papagaio Cantor" },
+  { emoji: "🦉", name: "Coruja Sabichona" }
+];
+
+const colorGradients: Record<string, string> = {
+  orange: "from-orange-400 to-amber-500 border-orange-300 bg-orange-50",
+  pink: "from-pink-400 to-rose-500 border-pink-300 bg-pink-50",
+  yellow: "from-yellow-400 to-amber-500 border-yellow-300 bg-yellow-50",
+  emerald: "from-emerald-400 to-teal-500 border-emerald-300 bg-emerald-50",
+  sky: "from-sky-400 to-blue-500 border-sky-300 bg-sky-50",
+  purple: "from-purple-400 to-indigo-500 border-purple-300 bg-purple-50"
+};
+
+// Navbar component with brand customization and points display
+const Navbar = ({ profile, onReset }: { profile: ExtendedProfile; onReset: () => void }) => (
+  <nav className="bg-white border-b-4 border-yellow-400 sticky top-0 z-50 px-4 py-3 shadow-md">
+    <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
+      <Link to="/" className="flex items-center gap-2 font-black text-2xl text-orange-500">
+        <Sparkles className="w-8 h-8 text-yellow-500 fill-current animate-pulse" />
+        <span className="tracking-tight uppercase text-lg sm:text-2xl text-center">
+          Pequenos Artistas do Quirino 🎨
+        </span>
+      </Link>
+      
+      {profile.isCreated && (
+        <div className="flex items-center gap-4 flex-wrap justify-center">
+          <div className="flex items-center gap-6 text-gray-700 font-black uppercase text-xs">
+            <Link to="/gallery" className="hover:text-orange-500 transition-colors">Galeria</Link>
+            <Link to="/missions" className="hover:text-orange-500 transition-colors">Missões</Link>
+            <Link to="/quizzes" className="hover:text-orange-500 transition-colors">Quizzes</Link>
+            <Link to="/history" className="hover:text-orange-500 transition-colors">Histórias</Link>
+            <Link to="/dancetheatre" className="hover:text-orange-500 transition-colors">Dança e Teatro</Link>
+            <Link to="/classes" className="hover:text-orange-500 transition-colors">Nossas Aulas</Link>
+          </div>
+          
+          <div className="flex items-center gap-2.5 bg-yellow-100 px-3.5 py-1.5 rounded-full border-2 border-yellow-250">
+            <span className="text-xl select-none">{profile.avatar}</span>
+            <span className="text-xs font-black text-orange-600 uppercase tracking-tight hidden md:inline">
+              {profile.displayName}
+            </span>
+            <div className="w-0.5 h-3 bg-yellow-300" />
+            <span className="text-xs font-black text-orange-500 flex items-center gap-0.5">
+               {profile.points} ⭐
+            </span>
+          </div>
+
+          <button 
+            onClick={onReset}
+            title="Trocar de Personagem"
+            className="p-1 px-2.5 bg-gray-150 hover:bg-gray-200 border-2 border-gray-300 rounded-xl text-gray-700 transition"
+          >
+            <RefreshCw className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+    </div>
+  </nav>
+);
+
+// Welcome & Customization Entrance screen (Tela de Entrada) modeled after Quinti style
+const WelcomeScreen = ({ onRegister }: { onRegister: (name: string, avatar: { emoji: string; name: string }, color: string) => void }) => {
+  const [typedName, setTypedName] = useState("");
+  const [selectedAvatarIdx, setSelectedAvatarIdx] = useState(0);
+  const [selectedColor, setSelectedColor] = useState("orange");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!typedName.trim()) return;
+    onRegister(typedName.trim(), avatarsList[selectedAvatarIdx], selectedColor);
+  };
+
+  return (
+    <div className="max-w-2xl mx-auto py-12 px-4">
+      <motion.div 
+        initial={{ scale: 0.9, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        className="bg-white rounded-[50px] p-8 md:p-14 shadow-2xl border-8 border-yellow-300 relative overflow-hidden text-center space-y-8"
+      >
+        <div className="absolute top-0 left-0 w-full h-4 bg-orange-500 animate-pulse" />
+        
+        <div className="space-y-3">
+          <div className="text-7xl animate-bounce">🎨🚀✨</div>
+          <h1 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tight leading-tight uppercase">
+            QUERIDO PEQUENO ARTISTA!
+          </h1>
+          <p className="text-gray-500 text-lg md:text-xl font-bold leading-tight max-w-md mx-auto">
+            Seja muito bem-vindo ao mundo mágico das tradições, teatros e danças brasileiras!
+          </p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-8 text-left">
+          {/* 1. Name input */}
+          <div className="space-y-3">
+            <label className="block text-xl font-black text-gray-800 flex items-center gap-1.5 uppercase">
+              <Smile className="text-orange-500" /> 1. Qual é o seu nome?
+            </label>
+            <input 
+              type="text"
+              required
+              value={typedName}
+              onChange={(e) => setTypedName(e.target.value)}
+              placeholder="Digite seu nome ou apelido alegre..."
+              className="w-full text-xl font-black bg-yellow-50 px-6 py-5 rounded-[24px] border-4 border-yellow-200 outline-none text-orange-900 placeholder-amber-900/40 focus:border-orange-500 transition-all text-center sm:text-left"
+            />
+          </div>
+
+          {/* 2. Choose Avatar */}
+          <div className="space-y-3">
+            <label className="block text-xl font-black text-gray-800 flex items-center gap-1.5 uppercase">
+              <Sparkles className="text-orange-400" /> 2. Escolha seu Mascote Guardião:
+            </label>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              {avatarsList.map((av, idx) => (
+                <button
+                  type="button"
+                  key={idx}
+                  onClick={() => setSelectedAvatarIdx(idx)}
+                  className={`p-4 rounded-2xl border-4 transition-all flex flex-col items-center justify-center cursor-pointer ${selectedAvatarIdx === idx ? "border-orange-500 bg-orange-50 scale-102" : "border-gray-50 bg-gray-50 hover:border-orange-200 text-gray-600"}`}
+                >
+                  <span className="text-4xl block mb-2">{av.emoji}</span>
+                  <span className="text-[10px] font-black uppercase text-center leading-tight">{av.name}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* 3. Favorite Color selection */}
+          <div className="space-y-3">
+            <label className="block text-xl font-black text-gray-800 flex items-center gap-1.5 uppercase">
+              <Palette className="text-orange-500" /> 3. Escolha sua cor de fundo:
+            </label>
+            <div className="flex flex-wrap justify-center sm:justify-start gap-4">
+              {Object.keys(colorGradients).map((col) => (
+                <button
+                  type="button"
+                  key={col}
+                  onClick={() => setSelectedColor(col)}
+                  className={`w-12 h-12 rounded-full border-4 cursor-pointer transition-all ${col === "orange" ? "bg-orange-500" : col === "pink" ? "bg-pink-500" : col === "yellow" ? "bg-yellow-400" : col === "emerald" ? "bg-emerald-500" : col === "sky" ? "bg-sky-500" : "bg-purple-500"} ${selectedColor === col ? "border-black scale-110" : "border-white"}`}
+                />
+              ))}
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            className="w-full bg-orange-500 font-black text-2xl text-white py-6 rounded-[32px] hover:bg-orange-600 transition-all shadow-[0_10px_0_0_#9a3412] active:translate-y-1 active:shadow-none mb-4 flex items-center justify-center gap-3 mt-4"
+          >
+            🚀 ENTRAR NO MUNDO MÁGICO!
+          </button>
+        </form>
+      </motion.div>
+    </div>
+  );
+};
+
+// Playful dashboard showing cute directory selections
+const Dashboard = ({ profile, onReset }: { profile: ExtendedProfile; onReset: () => void }) => {
+  const customGrad = colorGradients[profile.favColor] || colorGradients.orange;
+
+  return (
+    <div className="space-y-12">
+      {/* Dynamic customizable Header depending on student color preferences */}
+      <header className={`bg-linear-to-r ${customGrad.split(" ")[0]} ${customGrad.split(" ")[1]} rounded-[40px] p-8 md:p-12 text-white shadow-xl relative overflow-hidden`}>
+        <div className="absolute top-[-20px] right-[-20px] opacity-25">
+          <Rocket className="w-56 h-56 rotate-12" />
+        </div>
+        <div className="max-w-3xl relative z-10 space-y-4">
+          <div className="flex items-center gap-3 flex-wrap">
+            <span className="text-6xl animate-bounce shrink-0">{profile.avatar}</span>
+            <h1 className="text-4xl md:text-5xl font-black drop-shadow-md leading-tight">
+              Oi, {profile.displayName}!
+            </h1>
+          </div>
+          <p className="text-white/90 text-lg md:text-xl font-bold max-w-xl">
+            Sua jornada artística está incrível! Você é um magnífico <span className="underline font-black">{profile.avatarName}</span> e já tem <span className="bg-white/20 px-3 py-1 rounded-full text-yellow-300 font-extrabold">{profile.points} estrelas</span>!
+          </p>
+          <div className="flex flex-wrap gap-4 pt-4">
+            <Link to="/gallery" className="bg-white text-orange-600 px-8 py-4 rounded-2xl font-black text-lg hover:scale-105 transition-all flex items-center gap-2 shadow-lg">
+              Estudar Galeria <Palette className="w-5 h-5" />
+            </Link>
+            <Link to="/missions" className="bg-orange-500 hover:bg-orange-600 text-white border-b-4 border-orange-700 px-8 py-4 rounded-2xl font-black text-lg hover:scale-105 transition-all flex items-center gap-2 shadow-lg">
+              Aventurar-se no Painel <Rocket className="w-5 h-5" />
+            </Link>
+            <button 
+              onClick={onReset}
+              className="bg-purple-500 hover:bg-purple-600 border-b-4 border-purple-700 text-white px-8 py-4 rounded-2xl font-black text-lg hover:scale-105 transition-all flex items-center gap-2 shadow-lg cursor-pointer"
+            >
+              <RefreshCw className="w-5 h-5 animate-spin" style={{ animationDuration: '6s' }} /> Voltar para o Cadastro!
+            </button>
+            {profile.points >= 150 && (
+              <Link to="/certificate" className="bg-green-500 text-white border-b-4 border-green-700 px-8 py-4 rounded-2xl font-black text-lg hover:scale-105 transition-all flex items-center gap-2 shadow-lg">
+                <Award className="w-6 h-6 animate-pulse" /> Baixar Meu Prêmio!
+              </Link>
+            )}
+          </div>
+        </div>
+      </header>
+
+      {/* Main Children Directory of Features (The Grid) */}
+      <section className="space-y-6">
+        <h2 className="text-3xl font-black text-gray-800 flex items-center gap-2">
+          <Sparkle className="text-yellow-500 fill-current w-7 h-7" /> Atividades do Quirino
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {/* 1. Galeria */}
+          <Link to="/gallery" className="bg-white border-4 border-gray-100 hover:border-orange-300 rounded-[32px] p-8 shadow-md transition-all flex flex-col gap-4 text-center items-center group">
+            <div className="w-16 h-16 bg-orange-100 rounded-[20px] flex items-center justify-center text-4xl group-hover:scale-110 transition-transform">🎨</div>
+            <div>
+              <h3 className="text-2xl font-black text-gray-800">Caminho das Cores</h3>
+              <p className="text-gray-500 font-bold mt-1">Conheça as obras famosas, Tarsila, Van Gogh e muito mais!</p>
+            </div>
+            <span className="text-orange-500 font-black text-sm flex items-center gap-1 mt-auto">Explorar Galeria <ArrowRight className="w-4 h-4" /></span>
+          </Link>
+
+          {/* 2. Missões */}
+          <Link to="/missions" className="bg-white border-4 border-gray-100 hover:border-orange-300 rounded-[32px] p-8 shadow-md transition-all flex flex-col gap-4 text-center items-center group">
+            <div className="w-16 h-16 bg-yellow-100 rounded-[20px] flex items-center justify-center text-4xl group-hover:scale-110 transition-transform">🗺️</div>
+            <div>
+              <h3 className="text-2xl font-black text-gray-800">Mapa de Missões</h3>
+              <p className="text-gray-500 font-bold mt-1">Solte pipas virtuais, brinque com o boizinho e complete missões!</p>
+            </div>
+            <span className="text-orange-500 font-black text-sm flex items-center gap-1 mt-auto">Ir para o Mapa <ArrowRight className="w-4 h-4" /></span>
+          </Link>
+
+          {/* 3. Quizzes */}
+          <Link to="/quizzes" className="bg-white border-4 border-gray-100 hover:border-orange-300 rounded-[32px] p-8 shadow-md transition-all flex flex-col gap-4 text-center items-center group">
+            <div className="w-16 h-16 bg-blue-100 rounded-[20px] flex items-center justify-center text-4xl group-hover:scale-110 transition-transform">🧠</div>
+            <div>
+              <h3 className="text-2xl font-black text-gray-800">Super Quizzes</h3>
+              <p className="text-gray-500 font-bold mt-1">Seja coroado rei ou rainha do quiz do Boi e descobridores de arte!</p>
+            </div>
+            <span className="text-orange-500 font-black text-sm flex items-center gap-1 mt-auto">Abrir Quizzes <ArrowRight className="w-4 h-4" /></span>
+          </Link>
+
+          {/* 4. História da Arte */}
+          <Link to="/history" className="bg-white border-4 border-gray-100 hover:border-orange-300 rounded-[32px] p-8 shadow-md transition-all flex flex-col gap-4 text-center items-center group">
+            <div className="w-16 h-16 bg-pink-100 rounded-[20px] flex items-center justify-center text-4xl group-hover:scale-110 transition-transform">📚</div>
+            <div>
+              <h3 className="text-2xl font-black text-gray-800">Histórias Curtas</h3>
+              <p className="text-gray-500 font-bold mt-1">História da arte resumida de forma super leve e divertida para ler.</p>
+            </div>
+            <span className="text-orange-500 font-black text-sm flex items-center gap-1 mt-auto">Ler Contos <ArrowRight className="w-4 h-4" /></span>
+          </Link>
+
+          {/* 5. Dança e Teatro */}
+          <Link to="/dancetheatre" className="bg-white border-4 border-gray-100 hover:border-orange-300 rounded-[32px] p-8 shadow-md transition-all flex flex-col gap-4 text-center items-center group">
+            <div className="w-16 h-16 bg-emerald-100 rounded-[20px] flex items-center justify-center text-4xl group-hover:scale-110 transition-transform">🎭</div>
+            <div>
+              <h3 className="text-2xl font-black text-gray-800">Dança e Teatro</h3>
+              <p className="text-gray-500 font-bold mt-1">Brinque com o boi, coco de roda, cavalo marinho e monte seu palco de folia!</p>
+            </div>
+            <span className="text-orange-500 font-black text-sm flex items-center gap-1 mt-auto">Abrir o Palco <ArrowRight className="w-4 h-4" /></span>
+          </Link>
+
+          {/* 6. Nossa Aulas */}
+          <Link to="/classes" className="bg-white border-4 border-gray-100 hover:border-orange-300 rounded-[32px] p-8 shadow-md transition-all flex flex-col gap-4 text-center items-center group">
+            <div className="w-16 h-16 bg-neutral-100 rounded-[20px] flex items-center justify-center text-4xl group-hover:scale-110 transition-transform">🎒</div>
+            <div>
+              <h3 className="text-2xl font-black text-gray-800">Nossas Aulas</h3>
+              <p className="text-gray-500 font-bold mt-1">Leia as principais matérias de artes dadas pelo seu amado professor!</p>
+            </div>
+            <span className="text-orange-500 font-black text-sm flex items-center gap-1 mt-auto">Estudar Aulas <ArrowRight className="w-4 h-4" /></span>
+          </Link>
+        </div>
+      </section>
+
+      {/* Featured Missions section */}
+      <section className="space-y-6">
+        <div className="flex justify-between items-end">
+          <h2 className="text-3xl font-black text-gray-800 flex items-center gap-2">
+            <Trophy className="w-8 h-8 text-yellow-500" /> Destaque de Aventuras
+          </h2>
+          <Link to="/missions" className="text-orange-500 font-black hover:underline">Ver tudo</Link>
+        </div>
+        <div className="grid md:grid-cols-2 gap-8">
+          {initialMissions.slice(0, 2).map((mission) => {
+            const artwork = artworks.find(a => a.id === mission.artworkId);
+            return (
+              <motion.div 
+                key={mission.id}
+                whileHover={{ y: -8, scale: 1.02 }}
+                className="bg-white border-4 border-gray-100 rounded-[32px] p-8 shadow-md hover:border-orange-200 transition-all flex flex-col sm:flex-row gap-8"
+              >
+                <div className="w-32 h-32 rounded-[24px] overflow-hidden shrink-0 border-4 border-yellow-100 shadow-inner bg-yellow-50 flex items-center justify-center">
+                  <ArtImage 
+                    src={artwork?.imageUrl || ""} 
+                    alt={artwork?.title || ""} 
+                    className="w-full h-full object-cover" 
+                    emoji={artwork?.emoji || "🎨"}
+                    color={artwork?.color || "from-orange-400 to-yellow-400"}
+                  />
+                </div>
+                <div className="flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="flex justify-between items-start mb-2">
+                      <span className="text-[10px] font-black bg-orange-100 text-orange-600 px-3 py-1 rounded-full uppercase tracking-wider">{mission.type}</span>
+                      <span className="text-lg font-black text-green-500">+{mission.rewardPoints}⭐</span>
+                    </div>
+                    <h3 className="text-2xl font-black text-gray-900 mb-2 leading-tight">{mission.title}</h3>
+                    <p className="text-gray-500 font-bold text-base mb-6 leading-snug">{mission.description}</p>
+                  </div>
+                  <Link to={`/artwork/${artwork?.id}`} className="bg-orange-500 text-white font-black py-3.5 px-6 rounded-2xl text-center hover:bg-orange-600 transition-all flex items-center justify-center gap-2 shadow-md">
+                    Descobrir! <Rocket className="w-5 h-5" />
+                  </Link>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+      </section>
+    </div>
+  );
+};
+
+// Gallery Grid View with Kid layout and colored card backgrounds
+const Gallery = () => (
+  <div className="space-y-12 pb-20">
+    <div className="flex flex-col gap-3 text-center md:text-left">
+      <h1 className="text-4xl font-black text-gray-900 tracking-tight">Caminho das Cores 🎨</h1>
+      <p className="text-lg text-gray-500 font-bold">Inicie sua expedição clicando sobre qualquer criador, arte ou folclore brasileiro!</p>
+    </div>
+    
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+      {artworks.map((art, idx) => (
+        <motion.div 
+          key={art.id}
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: idx * 0.05 }}
+          whileHover={{ scale: 1.05 }}
+          className="group cursor-pointer"
+        >
+          <Link to={`/artwork/${art.id}`}>
+            <div className="aspect-square rounded-[40px] overflow-hidden mb-6 relative border-8 border-white shadow-2xl group-hover:border-yellow-300 transition-all bg-yellow-50 flex items-center justify-center">
+              <ArtImage 
+                src={art.imageUrl} 
+                alt={art.title} 
+                className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300" 
+                emoji={art.emoji}
+                color={art.color}
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-orange-600/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-8">
+                <span className="text-white font-black text-xl flex items-center gap-3">
+                  Vamos jogar! <Rocket className="w-6 h-6 animate-bounce" />
+                </span>
+              </div>
+            </div>
+            <div className="px-2">
+              <span className="text-xs font-black uppercase text-orange-500 tracking-widest">{art.category}</span>
+              <h3 className="font-black text-gray-900 text-2xl mb-1 leading-tight">{art.title}</h3>
+              <p className="text-orange-500 font-black text-lg">{art.artist} ({art.year})</p>
+            </div>
+          </Link>
+        </motion.div>
+      ))}
+    </div>
+  </div>
+);
+
+export default function App() {
+  const [profile, setProfile] = useState<ExtendedProfile>(() => {
+    const saved = localStorage.getItem('artedu_profile_extended');
+    if (saved) return JSON.parse(saved);
+    return {
+      uid: "pequeno-artista",
+      displayName: "",
+      points: 0,
+      level: 1,
+      completedMissions: [],
+      certificates: [],
+      avatar: "🦊",
+      avatarName: "Raposa Pintora",
+      favColor: "orange",
+      isCreated: false
+    };
+  });
+
+  useEffect(() => {
+    localStorage.setItem('artedu_profile_extended', JSON.stringify(profile));
+  }, [profile]);
+
+  const handleRegister = (name: string, avatar: { emoji: string; name: string }, color: string) => {
+    setProfile(p => ({
+      ...p,
+      displayName: name,
+      avatar: avatar.emoji,
+      avatarName: avatar.name,
+      favColor: color,
+      isCreated: true,
+      points: 100 // Welcome stars!
+    }));
+  };
+
+  const handleReset = () => {
+    if (window.confirm("Quer trocar o Pequeno Artista ou criar novo personagem?")) {
+      setProfile({
+        uid: "pequeno-artista",
+        displayName: "",
+        points: 0,
+        level: 1,
+        completedMissions: [],
+        certificates: [],
+        avatar: "🦊",
+        avatarName: "Raposa Pintora",
+        favColor: "orange",
+        isCreated: false
+      });
+    }
+  };
+
+  const addPoints = (amount: number) => {
+    setProfile(p => {
+      const nextPoints = p.points + amount;
+      const nextLevel = Math.floor(nextPoints / 120) + 1; // Easy fun level up formula
+      return {
+        ...p,
+        points: nextPoints,
+        level: nextLevel
+      };
+    });
+  };
+
+  const handleCompleteMission = (missionId: string, amount: number) => {
+    if (profile.completedMissions.includes(missionId)) return;
+    setProfile(p => {
+      const nextPoints = p.points + amount;
+      const nextLevel = Math.floor(nextPoints / 120) + 1;
+      const nextCompletedMissions = [...p.completedMissions, missionId];
+      return {
+        ...p,
+        points: nextPoints,
+        level: nextLevel,
+        completedMissions: nextCompletedMissions
+      };
+    });
+  };
+
+  return (
+    <Router>
+      <div className="min-h-screen bg-gray-50 font-sans text-gray-900 selection:bg-orange-100">
+        <Navbar profile={profile} onReset={handleReset} />
+        
+        <main className="max-w-7xl mx-auto px-4 py-8">
+          <AnimatePresence mode="wait">
+            {!profile.isCreated ? (
+              <WelcomeScreen onRegister={handleRegister} />
+            ) : (
+              <Routes>
+                <Route path="/" element={<Dashboard profile={profile} onReset={handleReset} />} />
+                <Route path="/gallery" element={<Gallery />} />
+                <Route path="/missions" element={<MissionsList completedMissions={profile.completedMissions} />} />
+                <Route path="/quizzes" element={<QuizzesSection points={profile.points} onAddPoints={addPoints} />} />
+                <Route path="/history" element={<HistorySection />} />
+                <Route path="/dancetheatre" element={<DanceTheatre onAddPoints={addPoints} />} />
+                <Route path="/classes" element={<OurClasses onAddPoints={addPoints} />} />
+                <Route path="/artwork/:id" element={<ArtworkDetail completedMissions={profile.completedMissions} onCompleteMission={handleCompleteMission} />} />
+                <Route path="/certificate" element={<CertificateGenerator profile={profile} />} />
+              </Routes>
+            )}
+          </AnimatePresence>
+        </main>
+      </div>
+    </Router>
+  );
+}

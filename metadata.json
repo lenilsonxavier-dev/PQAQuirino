@@ -1,0 +1,6 @@
+{
+  "name": "Pequenos Artistas do Quirino",
+  "description": "Uma plataforma mágica e lúdica de arte-educação infantil onde as crianças brincam com o folclore brasileiro, teatro, dança, circo e artes visuais de forma livre e gratuita.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

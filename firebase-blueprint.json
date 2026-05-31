@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A student using the platform.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "points": { "type": "integer" },
+        "level": { "type": "integer" },
+        "completedMissions": { "type": "array", "items": { "type": "string" } },
+        "certificates": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["uid", "displayName", "points", "level"]
+    },
+    "Mission": {
+      "title": "Mission",
+      "description": "An educational mission related to an artwork.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "artworkId": { "type": "string" },
+        "rewardPoints": { "type": "integer" },
+        "type": { "enum": ["quiz", "exploration", "creation"] }
+      },
+      "required": ["id", "title", "rewardPoints", "type"]
+    },
+    "Artwork": {
+      "title": "Artwork",
+      "description": "A classical artwork and its data.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "artist": { "type": "string" },
+        "year": { "type": "string" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "educationalContent": { "type": "string" }
+      },
+      "required": ["id", "title", "artist", "imageUrl"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Student progress and profile."
+    },
+    "/missions/{missionId}": {
+      "schema": "Mission",
+      "description": "Available educational missions."
+    },
+    "/artworks/{artworkId}": {
+      "schema": "Artwork",
+      "description": "Catalog of classical artworks."
+    }
+  }
+}
