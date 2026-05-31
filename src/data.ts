@@ -199,7 +199,8 @@ export const artworks: Artwork[] = [
     educationalContent: "Leonardo era cientista, arquiteto e criador de protótipos de máquinas voadoras! Ele usava fumaça azul para dar profundidade aos fundos de suas pinturas.",
     category: "obras",
     emoji: "🦉",
-    color: "from-amber-700 to-rose-700"
+    color: "from-amber-700 to-rose-700",
+    externalUrl: "https://artsandculture.google.com/asset/portrait-of-lisa-gherardini-wife-of-francesco-del-giocondo-known-as-monna-lisa-la-gioconda-or-mona-lisa-1503-1519-leonardo-di-ser-piero-da-vinci-dit-l%C3%A9onard-de-vinci-1452-1519-paris-mus%C3%A9e-du-louvre/uQGZ28lYUJ3OGw?hl=en"
   },
   {
     id: "michelangelo",

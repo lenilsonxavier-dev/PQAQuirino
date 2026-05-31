@@ -210,6 +210,162 @@ const FILL_BLANK_DATA: Record<string, { sentence: string; options: string[]; ans
   }
 };
 
+const ARTIST_BIOGRAPHIES: Record<string, {
+  whoWas: string;
+  birthYear: string;
+  deathYear: string;
+  mainWorks: string;
+  contributions: string;
+}> = {
+  "arte-rupestre": {
+    whoWas: "Representa a arte de nossos antepassados pré-históricos que habitavam o território brasileiro há milhares de anos, vivendo integrados com a abundante natureza e animais.",
+    birthYear: "Há mais de 12.000 anos!",
+    deathYear: "Suas ricas heranças, inscrições e gravuras em pedras duram até hoje.",
+    mainWorks: "Pinturas de animais selvagens (veados, onças), cenas de rituais, ricas danças coletivas e marcas de mãos humanas em cavernas.",
+    contributions: "Criaram as primeiríssimas formas de comunicação visual do nosso território e preservaram a história antiga de nossa fauna e rituais sagrados."
+  },
+  "origens-musica": {
+    whoWas: "Nasceu nas primeiras comunidades e tribos humanas originárias, que encontraram no próprio corpo e na floresta a fonte de todo ritmo primitivo.",
+    birthYear: "No início da humanidade",
+    deathYear: "Sua herança e centelha musical inspiram todos os ritmos modernos de hoje!",
+    mainWorks: "Sons de palmas corporais rítmicas, flautas manuais feitas de canas de bambu, maracás rústicos de sementes e tambores de verdade feitos de troncos.",
+    contributions: "Desenvolveram o senso de melodia, acompanhamento de ritmo e ritos rítmicos inspirados inteiramente pelos assobios dos ventos e sons de animais."
+  },
+  "festa-boi": {
+    whoWas: "Uma festa e teatro popular criados por comunidades do Nordeste e Norte brasileiro para festejar a lenda mágica da ressurreição do boi.",
+    birthYear: "Meados do Século XVIII (aproximadamente na década de 1750)",
+    deathYear: "Continua enchendo as ruas de alegria no Maranhão, Amazonas e outros estados brasileiros!",
+    mainWorks: "O glorioso Auto de Bumba Meu Boi, Festividades de São João, cantorias maranhenses e o Festival de Parintins.",
+    contributions: "Fundiu teatro popular de rua, dança enérgica, ricas músicas e artesanato de miçangas em uma única celebração vibrante criada pelas comunidades negras e indígenas."
+  },
+  "cavalo-marinho": {
+    whoWas: "Brincantes tradicionais da Zona da Mata de Pernambuco e Paraíba que realizam um teatro de rua dançado super dinâmico e brincalhão.",
+    birthYear: "Surgiu durante os anos de colonização nas terras de cana-de-açúcar nordestinas",
+    deathYear: "É celebrado intensamente nos fins de ano e de reisados populares até hoje!",
+    mainWorks: "Apresentações com mais de 70 personagens mascarados, danças com saltos, toadas de viola e loas de poesia de improviso.",
+    contributions: "Preservaram o uso das ricas máscaras folclóricas de folhas, couro e panos de chita, a poesia em décimas cantadas e sapateados sobre dezenas de de tamancos."
+  },
+  "caboclinhos": {
+    whoWas: "Dançarinos populares tradicionais do Caboclinho, que homenageiam os povos indígenas pioneiros do Brasil com muita agilidade corporal e disciplina.",
+    birthYear: "Documentado desde o longínquo ano de 1584 em Pernambuco!",
+    deathYear: "Continua enchendo as ruas brasileiras de ritmos velozes e energia contagiante!",
+    mainWorks: "Cortejos de Caboclinho no Carnaval, danças com flechas de madeira e coreografias como o Guerra e o Perré.",
+    contributions: "Presta um valioso tributo às memórias e resistências dos indígenas brasileiros com saltos ágeis e forte percussão cadenciada de arcos floridos."
+  },
+  "coco-roda": {
+    whoWas: "Comunidades tradicionais de trabalhadores do Nordeste que inventaram a batida do Coco para celebrar as colheitas ou as festas do terreiro da fazenda.",
+    birthYear: "Finais do século XVII (anos 1600s)",
+    deathYear: "Continua vivo em lindas e rítmicas rodas tradicionais de coco por todo o litoral de Alagoas, Paraíba e Pernambuco!",
+    mainWorks: "Sons de Coco de Ganzá, canções de Coco de Praia, poemas de Coco de Embolada e ritmos de terreiro acelerados.",
+    contributions: "Trouxe o tamancado rítmico que batia e compactava os pisos de barro das casas coloniais, transformando um trabalho duro em festa de sapateado poética."
+  },
+  "artes-visuais-elementos": {
+    whoWas: "Os elementos visuais básicos e mágicos: o Ponto que se move virando Linha, que se conecta virando Forma de cor e cria todo o desenho.",
+    birthYear: "Sempre existiram na percepção humana!",
+    deathYear: "Estarão presentes em todos os futuros traçados de nossos pequenos artistas!",
+    mainWorks: "Quadros de artes famosas, esculturas de mármore e gesso, pinturas rupestres cavernosas e grafites coloridos urbanos.",
+    contributions: "Forneceram as ferramentas fundamentais com as quais qualquer pessoa pode desenhar ideias e sentimentos de forma harmônica."
+  },
+  "teatro-elementos": {
+    whoWas: "A arte do faz de conta cênico! A união indispensável entre o Ator, o Personagem fingido, o Texto da história, a Luz e a Plateia.",
+    birthYear: "Grécia de mais de 2.500 anos atrás, acompanhando ritos sagrados antigos!",
+    deathYear: "Renasce em cada palco e nas brincadeiras infantis de todo dia com sorrisos!",
+    mainWorks: "Peças teatrais clássicas, comédias e dramas da história, dramaturgias de rua e encenações circenses.",
+    contributions: "Permite que a humanidade se coloque no lugar do outro através da interpretação dramática, estimulando a imaginação e a empatia cênica."
+  },
+  "danca-elementos": {
+    whoWas: "O próprio corpo humano expressando-se no Espaço físico ao redor, com o Tempo dinâmico rápido ou lento e o Peso da gravidade.",
+    birthYear: "Desde que os primeiros humanos se juntaram em rodas nas cavernas antigas",
+    deathYear: "Continua viva em cada coreografia de frevo, ballet, capoeira e festejos juninos!",
+    mainWorks: "Espetáculos de ballet clássico e contemporâneo, ritmos folclóricos regionais de terra e passos espontâneos livres.",
+    contributions: "Criou a linguagem expressiva do corpo em movimento, permitindo contar histórias de sentimentos profundos sem precisar de palavras."
+  },
+  "circo-magia": {
+    whoWas: "Famílias de artistas nômades que viajam pelo mundo todo levando alegria de palhaçaria, acrobacias monumentais e malabarismo sob lonas suspensas.",
+    birthYear: "Antiguidade remota (forte presença nas dinastias da China clássica e arenas populares de Roma)",
+    deathYear: "Continua viajando e gerando lindos sorrisos em vilas e cidades mundiais!",
+    mainWorks: "Shows de trapézio de voar, acrobacias em argolas brilhantes, palhaçadas clássicas tradicionais e equilíbrio estonteante.",
+    contributions: "Teceu uma fantástica herança de disciplina corporal, coragem física, gargalhadas infantis e democratizou o acesso à arte itinerante."
+  },
+  "arte-indigena": {
+    whoWas: "A identidade visual e ritos estéticos tradicionais passados de geração em geração pelas centenas de povos e etnias indígenas nativas de nosso Brasil.",
+    birthYear: "Muito antes do ano de 1500 (raízes nativas ancestrais brasileiras)",
+    deathYear: "Permanecem mais vivas e floridas do que nunca em aldeias e exposições de arte contemporânea!",
+    mainWorks: "Pinturas no corpo geométricas com jenipapo e urucum, vasos sagrados trabalhados de argila e tapeçarias raras de penas.",
+    contributions: "Codificaram profundas cosmologias da floresta em formas simétricas magníficas, ensinando respeito estético e conexão espiritual de equilíbrio com a natureza."
+  },
+  "tarsila-amaral": {
+    whoWas: "Tarsila do Amaral, a grandiosa poetisa das cores brasileiras que revolucionou nossa arte nacional com formas geométricas gigantes e cenários tropicais.",
+    birthYear: "1886, em Capivari - SP",
+    deathYear: "1973, em São Paulo - SP",
+    mainWorks: "As icônicas pinturas brasileiras 'Abaporu' (1928), 'A Cuca' (1924), 'Operários' (1933) e 'Urutu' (1928).",
+    contributions: "Inaugurou o movimento modernista nacional antropofágico, valorizando as cores do céu e da terra brasileira, caipiras e as lendas folclóricas do povo."
+  },
+  "tarsila-monstros": {
+    whoWas: "Tarsila do Amaral, brilhante pintora modernista que usou traços e cores fortes para retratar as lendárias e fofas criaturas do folclore brasileiro.",
+    birthYear: "1886, em Capivari - SP",
+    deathYear: "1973, em São Paulo - SP",
+    mainWorks: "As fantásticas pinturas de folclore 'A Cuca' (1924), 'O Touro' (1928) e 'A Floresta' (1929).",
+    contributions: "Valorizou o rico folclore infantil brasileiro através de trações modernos, provando que monstros das histórias populares africanas e brasileiras podem ser amigáveis e graciosos."
+  },
+  "candido-portinari": {
+    whoWas: "Cândido Portinari, o mestre caipira brasileiro que pintou a alma de nossas cidades de interior, as plantações de café e as brincadeiras rurais de pipas e futebol.",
+    birthYear: "1903, em Brodowski - SP",
+    deathYear: "1962, no Rio de Janeiro - RJ",
+    mainWorks: "As famosas obras 'Meninos Soltando Pipas' (1947), os afrescos monumentais da paz de 'Guerra e Paz' instalados na ONU e 'Mestiço' (1934).",
+    contributions: "Elevou o trabalhador do campo e as crianças mais simples ao ponto mais alto da arte mundial, capturando a ternura brasileira com pinceladas doces e realistas."
+  },
+  "vincent-van-gogh": {
+    whoWas: "Vincent van Gogh, lendário mestre holandês do pós-impressionismo que usava pinceladas enérgicas e cores vibrantes para demonstrar todas as suas sensações.",
+    birthYear: "1853, em Zundert - Holanda",
+    deathYear: "1890, em Auvers-sur-Oise - França",
+    mainWorks: "'A Noite Estrelada' (1889), a série de quadros 'Girassóis' (1888) e o quadro de seu próprio cubículo 'Quarto em Arles' (1888).",
+    contributions: "Iniciou o expressionismo inovador ao provar que a pintura deve espelhar com fervor o sentimento do coração, tornando-se um dos pintores mais amados de todos os tempos."
+  },
+  "leonardo-da-vinci": {
+    whoWas: "Leonardo da Vinci, o absoluto gênio renascentista italiano que dominou a pintura, anatomia humana, engenharia e criou dezenas de invenções voadoras.",
+    birthYear: "1452, em Anchiano - Itália",
+    deathYear: "1519, em Amboise - França",
+    mainWorks: "As obras mais famosas da civilização 'Mona Lisa' (1503), 'A Última Ceia' (1498) e o desenho geométrico do 'O Homem Vitruviano' (1490).",
+    contributions: "Aperfeiçoou o Sfumato (transição sutil de cores místicas que simulam uma fumaça de neblina invisível) e integrou a ciência da luz às belezas da tela."
+  },
+  "michelangelo": {
+    whoWas: "Michelangelo Buonarroti, um dos diores mestres criadores da escultura e afrescos italianos, que esculpia mármores gigantescos dizendo libertar o boneco preso.",
+    birthYear: "1475, em Caprese - Itália",
+    deathYear: "1564, em Roma - Itália",
+    mainWorks: "Os afrescos monumentais sob o teto da Capela Sistina (1512), a escultura de mármore colossal 'Davi' (1504) e a comovente 'Pietà' (1499).",
+    contributions: "Dobrou a representação anatômica humana na escultura e pintura em paredes com uma grandiosidade de músculos e movimentos teatrais que inspiram a arte até hoje."
+  },
+  "frida-kahlo": {
+    whoWas: "Frida Kahlo, a emblemática e corajosa criadora mexicana que usou a pintura como asa e cura, gerando dezenas de ricos retratos repletos de folclores de sua pátria.",
+    birthYear: "1907, em Coyoacán - México",
+    deathYear: "1954, em Coyoacán - México",
+    mainWorks: "'Autorretrato com Colar de Espinhos e Beija-flor' (1940), 'As Duas Fridas' (1939) e 'Viva a Vida, Melancias' (1954).",
+    contributions: "Tornou-se ícone mundial de resiliência e autoexpressão sincera, mostrando que a imaginação é livre para quebrar qualquer limitação de saúde do próprio corpo."
+  },
+  "daiara-tukano-pers": {
+    whoWas: "Daiara Tukano (do clã Ye'pá Mahsã), influente artista visual contemporânea, educadora de rituais, muralista de prédios imensos e defensora dos direitos indígenas do Brasil.",
+    birthYear: "1982, em São Paulo - SP",
+    deathYear: "Continua espalhando cores, sabedorias e lutas indígenas ativamente pelo mundo com sua brilhante arte de murais!",
+    mainWorks: "O imenso mural urbano 'Selva Mãe do Rio Foice' (em Belo Horizonte), oficinas de cultura e painéis na alta cúpula nacional e internacional.",
+    contributions: "Trouxe o grafismo corporal sagrado e cantos indígenas de cura para o topo dos prédios das grandes cidades, ecoando as lutas pela floresta."
+  },
+  "carolina-maria-jesus": {
+    whoWas: "Carolina Maria de Jesus, uma das escritoras rurais de periferia mais marcantes do Brasil, que de catadora de papel ergueu palavras dignas em diários realistas.",
+    birthYear: "1914, em Sacramento - MG",
+    deathYear: "1977, em São Paulo - SP",
+    mainWorks: "O aclamado livro em diário 'Quarto de Despejo: Diário de uma Favelada' (1960) e a obra 'Pedaços da Fome' (1963).",
+    contributions: "Registrou com simplicidade rítmica e realismo contundente as dores e alegrias de sua favela em cadernos achados no lixo, inspirando o poder libertador da palavra autoral."
+  },
+  "francina-ndimande": {
+    whoWas: "Francina Ndimande, virtuosa matriarca tradicional sul-africana do clã Ndebele que se tornou internacionalmente famosa por suas simetrias geométricas pintadas nas paredes externas de casas.",
+    birthYear: "1940, na África do Sul",
+    deathYear: "2013, na África do Sul",
+    mainWorks: "Pinturas de fachadas multicoloridas residenciais tradicionais Ndebele e representações geométricas de sua tribo expostas em museus mundiais.",
+    contributions: "Expandiu a técnica tradicional feminina Ndebele (pintar listras e triângulos perfeitos usando penas de pato ou galinha) para novas telas e museus cosmopolitas pelo mundo."
+  }
+};
+
 export default function ArtworkDetail({ completedMissions = [], onCompleteMission }: ArtworkDetailProps) {
   const { id } = useParams();
   const artwork = artworks.find(a => a.id === id);
@@ -218,9 +374,9 @@ export default function ArtworkDetail({ completedMissions = [], onCompleteMissio
   const [activeTab, setActiveTab] = useState<'info' | 'missions' | 'chat'>('info');
   const [chatMessages, setChatMessages] = useState<{ role: 'user' | 'assistant', content: string }[]>([]);
   const [userInput, setUserInput] = useState("");
-  
+
   // States for active playing mission
-  const [selectedMission, setSelectedMission] = useState<typeof initialMissions[0] | null>(null);
+  const [selectedMission, setSelectedMission] = useState<any | null>(null);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [challengeFeedback, setChallengeFeedback] = useState<{ isCorrect: boolean; message: string } | null>(null);
   const [heartsCount, setHeartsCount] = useState(3);
@@ -244,23 +400,75 @@ export default function ArtworkDetail({ completedMissions = [], onCompleteMissio
   // 5. Fill blank state
   const [selectedBlankOption, setSelectedBlankOption] = useState<number | null>(null);
 
-  if (!artwork) return <div className="p-8 text-center text-red-500 font-black">Ops! Obra não encontrada 🙈</div>;
+  const biography = (artwork && ARTIST_BIOGRAPHIES[artwork.id]) || {
+    whoWas: artwork ? `Uma maravilhosa expressão artística criada com muito carinho e tradição por ${artwork.artist}.` : "",
+    birthYear: artwork ? artwork.year : "Tradição milenar ou criação única",
+    deathYear: "Permanece viva encantando a todos!",
+    mainWorks: artwork ? artwork.title : "",
+    contributions: artwork ? artwork.educationalContent : ""
+  };
 
-  const handleSendMessage = () => {
-    if (!userInput.trim()) return;
-    
-    const lowerInput = userInput.toLowerCase();
-    let responseText = `Oi, amiguinho! Que pergunta ótima. Sobre mim, posso te contar que fui criada por ${artwork.artist} e as crianças amam os meus detalhes brilhantes! ✨ O que mais você quer explorar?`;
-    
-    if (lowerInput.includes("quem é") || lowerInput.includes("criou") || lowerInput.includes("autor")) {
-      responseText = `Fui desenhada oficialmente por ${artwork.artist} no ano de ${artwork.year}. Muito orgulho dessa criação super colorida! 🎨🦄`;
-    } else if (lowerInput.includes("significa") || lowerInput.includes("história") || lowerInput.includes("fazer") || lowerInput.includes("como")) {
-      responseText = `${artwork.educationalContent} legal né? Tem muito amor e tradição nisto! 🌟`;
-    } else if (lowerInput.includes("oi") || lowerInput.includes("olá") || lowerInput.includes("ola")) {
-      responseText = `Oláaa, Pequeno Artista! Sou a obra "${artwork.title}" e estou muito feliz de bater um papo no nosso camarim de arte! 🥳`;
+  const handleBioQuestion = (type: 'whoWas' | 'birthYear' | 'deathYear' | 'mainWorks' | 'contributions') => {
+    if (!artwork) return;
+    let qText = "";
+    let ansText = "";
+    switch(type) {
+      case 'whoWas':
+        qText = `Quem foi ${artwork.artist}? 👤`;
+        ansText = biography.whoWas;
+        break;
+      case 'birthYear':
+        qText = `Quando nasceu ${artwork.artist}? 📅`;
+        ansText = `${artwork.artist} nasceu em: ${biography.birthYear}.`;
+        break;
+      case 'deathYear':
+        qText = `Qual o ano de falecimento? ✝️`;
+        ansText = `O ano de falecimento de ${artwork.artist} foi: ${biography.deathYear}`;
+        break;
+      case 'mainWorks':
+        qText = `Quais são as principais obras de ${artwork.artist}? 🎨`;
+        ansText = `Dentre suas principais criações, destacam-se: ${biography.mainWorks}`;
+        break;
+      case 'contributions':
+        qText = `Quais foram suas contribuições para a Arte? 🌍`;
+        ansText = biography.contributions;
+        break;
     }
     
-    setChatMessages([...chatMessages, { role: 'user', content: userInput }, { role: 'assistant', content: responseText }]);
+    setChatMessages(prev => [
+      ...prev, 
+      { role: 'user', content: qText }, 
+      { role: 'assistant', content: ansText }
+    ]);
+  };
+
+  const handleSendMessage = () => {
+    if (!userInput.trim() || !artwork) return;
+    
+    const lowerInput = userInput.toLowerCase();
+    let responseText = "";
+    
+    if (lowerInput.includes("quem") || lowerInput.includes("autor") || lowerInput.includes("artista")) {
+      responseText = biography.whoWas;
+    } else if (lowerInput.includes("nasceu") || lowerInput.includes("nascimento") || lowerInput.includes("nasc ")) {
+      responseText = `${artwork.artist} nasceu em: ${biography.birthYear}.`;
+    } else if (lowerInput.includes("faleceu") || lowerInput.includes("falecimento") || lowerInput.includes("morte") || lowerInput.includes("morreu")) {
+      responseText = `O ano de falecimento de ${artwork.artist} foi: ${biography.deathYear}`;
+    } else if (lowerInput.includes("obras") || lowerInput.includes("quadros") || lowerInput.includes("principais") || lowerInput.includes("pintou")) {
+      responseText = `As principais obras de ${artwork.artist} incluem: ${biography.mainWorks}`;
+    } else if (lowerInput.includes("contribui") || lowerInput.includes("importante") || lowerInput.includes("fazer") || lowerInput.includes("ajudou")) {
+      responseText = biography.contributions;
+    } else if (lowerInput.includes("oi") || lowerInput.includes("olá") || lowerInput.includes("ola")) {
+      responseText = `Oláaa, Artista! Sou a obra "${artwork.title}". Estou super feliz de conversar sobre a história de ${artwork.artist} com você! Escolha uma pergunta rápida nos botões ou digite abaixo! 🥳🎨`;
+    } else {
+      responseText = `Oi, Artista! Que pergunta excelente. Eu conheço tudo sobre a herança artística de ${artwork.artist}! Pergunte sobre quem ele(a) foi, nascimento, falecimento, principais obras ou contribuições por aqui ou clicando nos botões de atalho mágicos! 🌟🎨`;
+    }
+    
+    setChatMessages(prev => [
+      ...prev, 
+      { role: 'user', content: userInput }, 
+      { role: 'assistant', content: responseText }
+    ]);
     setUserInput("");
   };
 
@@ -529,7 +737,7 @@ export default function ArtworkDetail({ completedMissions = [], onCompleteMissio
             onClick={() => { setActiveTab('chat'); setSelectedMission(null); }}
             className={`flex-1 py-3 px-4 rounded-xl font-black text-sm uppercase transition-all flex items-center justify-center gap-2 shrink-0 ${activeTab === 'chat' && !selectedMission ? 'bg-orange-500 text-white shadow-lg' : 'text-gray-400 hover:text-gray-600'}`}
           >
-            <Smile className="w-5 h-5" /> Conversar
+            <Smile className="w-5 h-5" /> Breve Conversa
           </button>
         </div>
 
@@ -1044,18 +1252,88 @@ export default function ArtworkDetail({ completedMissions = [], onCompleteMissio
                     className="flex flex-col h-full min-h-[350px]"
                   >
                     <div className="flex-1 overflow-y-auto space-y-4 mb-4 pr-1">
+                      {/* PRE-LOADED ARTIST BIOGRAPHY BOARD */}
+                      <div className="bg-gradient-to-br from-yellow-50 to-orange-50 border-4 border-orange-200 rounded-[32px] p-5 space-y-3 shadow-sm select-none">
+                        <div className="flex items-center gap-2 pb-1.5 border-b border-orange-100">
+                          <span className="text-2xl animate-pulse">👥</span>
+                          <h4 className="font-black text-base text-orange-950 uppercase tracking-wide">Breve Biografia do Artista</h4>
+                        </div>
+                        <div className="space-y-2 text-xs">
+                          <div className="bg-white p-3 rounded-2xl border border-orange-100/70">
+                            <span className="font-black text-orange-600 uppercase tracking-wider block mb-0.5">👤 Quem foi:</span>
+                            <p className="text-gray-700 font-bold leading-relaxed">{biography.whoWas}</p>
+                          </div>
+                          <div className="grid grid-cols-2 gap-2">
+                            <div className="bg-white p-3 rounded-2xl border border-orange-100/70">
+                              <span className="font-black text-orange-600 uppercase tracking-wider block mb-0.5">📅 Nascimento:</span>
+                              <p className="text-gray-700 font-bold">{biography.birthYear}</p>
+                            </div>
+                            <div className="bg-white p-3 rounded-2xl border border-orange-100/70">
+                              <span className="font-black text-orange-600 uppercase tracking-wider block mb-0.5">✝️ Falecimento:</span>
+                              <p className="text-gray-700 font-bold">{biography.deathYear}</p>
+                            </div>
+                          </div>
+                          <div className="bg-white p-3 rounded-2xl border border-orange-100/70">
+                            <span className="font-black text-orange-600 uppercase tracking-wider block mb-0.5">🎨 Principais Obras:</span>
+                            <p className="text-gray-700 font-bold leading-relaxed">{biography.mainWorks}</p>
+                          </div>
+                          <div className="bg-white p-3 rounded-2xl border border-orange-100/70">
+                            <span className="font-black text-orange-600 uppercase tracking-wider block mb-0.5">🌍 Contribuições para a Arte:</span>
+                            <p className="text-gray-700 font-bold leading-relaxed">{biography.contributions}</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* CONVERSATION STREAM */}
                       <div className="flex justify-start">
-                        <div className="max-w-[85%] p-4 rounded-[24px] rounded-tl-none bg-orange-100 text-orange-950 font-bold border-2 border-orange-200">
-                          <p>Olá! Sou a obra "{artwork.title}". Estou ansiosa para conversar com um artista incrível como você! Digite sua pergunta sobre minha história abaixo! 👇🎨</p>
+                        <div className="max-w-[85%] p-4 rounded-[24px] rounded-tl-none bg-orange-100 text-orange-950 font-bold border-2 border-orange-200 text-sm">
+                          <p>Olá! Sou a obra "{artwork.title}". Estou ansiosa para bater papo sobre a história e vida de quem me criou! Toque nas perguntas rápidas abaixo ou escreva para mim! 👇🎨</p>
                         </div>
                       </div>
                       {chatMessages.map((msg, i) => (
                         <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                          <div className={`max-w-[85%] p-4 rounded-[24px] ${msg.role === 'user' ? 'bg-orange-500 text-white rounded-tr-none shadow-md font-bold' : 'bg-orange-100 text-orange-950 font-bold border-2 border-orange-200 rounded-tl-none'}`}>
-                            <p className="text-base leading-relaxed">{msg.content}</p>
+                          <div className={`max-w-[85%] p-4 rounded-[24px] ${msg.role === 'user' ? 'bg-orange-500 text-white rounded-tr-none shadow-md font-bold text-sm' : 'bg-orange-100 text-orange-950 font-bold border-2 border-orange-200 rounded-tl-none text-sm'}`}>
+                            <p className="text-sm leading-relaxed">{msg.content}</p>
                           </div>
                         </div>
                       ))}
+                    </div>
+
+                    {/* INTERACTIVE QUESTION CHIPS */}
+                    <div className="mb-4">
+                      <p className="text-[11px] font-black text-gray-400 uppercase tracking-wide mb-2 select-none">Toque para uma brevezinha conversa mágica:</p>
+                      <div className="flex gap-2 flex-wrap pb-1">
+                        <button 
+                          onClick={() => handleBioQuestion('whoWas')}
+                          className="bg-purple-100 hover:bg-purple-200 text-purple-950 border-2 border-purple-200 active:scale-95 transition-all text-xs font-black px-3.5 py-2 rounded-2xl shadow-sm cursor-pointer flex items-center gap-1.5"
+                        >
+                          👤 Quem foi?
+                        </button>
+                        <button 
+                          onClick={() => handleBioQuestion('birthYear')}
+                          className="bg-purple-100 hover:bg-purple-200 text-purple-950 border-2 border-purple-200 active:scale-95 transition-all text-xs font-black px-3.5 py-2 rounded-2xl shadow-sm cursor-pointer flex items-center gap-1.5"
+                        >
+                          📅 Nascimento
+                        </button>
+                        <button 
+                          onClick={() => handleBioQuestion('deathYear')}
+                          className="bg-purple-100 hover:bg-purple-200 text-purple-950 border-2 border-purple-200 active:scale-95 transition-all text-xs font-black px-3.5 py-2 rounded-2xl shadow-sm cursor-pointer flex items-center gap-1.5"
+                        >
+                          ✝️ Falecimento
+                        </button>
+                        <button 
+                          onClick={() => handleBioQuestion('mainWorks')}
+                          className="bg-purple-100 hover:bg-purple-200 text-purple-950 border-2 border-purple-200 active:scale-95 transition-all text-xs font-black px-3.5 py-2 rounded-2xl shadow-sm cursor-pointer flex items-center gap-1.5"
+                        >
+                          🎨 Principais Obras
+                        </button>
+                        <button 
+                          onClick={() => handleBioQuestion('contributions')}
+                          className="bg-purple-100 hover:bg-purple-200 text-purple-950 border-2 border-purple-200 active:scale-95 transition-all text-xs font-black px-3.5 py-2 rounded-2xl shadow-sm cursor-pointer flex items-center gap-1.5"
+                        >
+                          🌍 Contribuições
+                        </button>
+                      </div>
                     </div>
                     
                     <div className="flex gap-3 p-2 bg-yellow-50 rounded-[28px] border-4 border-yellow-200 shadow-inner shrink-0 mt-auto">
@@ -1064,13 +1342,13 @@ export default function ArtworkDetail({ completedMissions = [], onCompleteMissio
                         value={userInput}
                         onChange={(e) => setUserInput(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
-                        placeholder="Oi! Me conte um segredo seu?..."
-                        className="flex-1 bg-transparent px-4 py-2 outline-none font-bold text-base"
+                        placeholder="Perguntar sobre vida, nascimento, falecimento..."
+                        className="flex-1 bg-transparent px-4 py-2 outline-none font-bold text-sm"
                       />
                       <button 
                         onClick={handleSendMessage}
                         disabled={!userInput.trim()}
-                        className="bg-orange-500 text-white px-5 py-2.5 rounded-2xl font-black disabled:opacity-50 hover:bg-orange-600 transition-all shadow-md active:scale-95 text-sm uppercase"
+                        className="bg-orange-500 text-white px-5 py-2.5 rounded-2xl font-black disabled:opacity-50 hover:bg-orange-600 transition-all shadow-md active:scale-95 text-xs uppercase cursor-pointer"
                       >
                         Enviar
                       </button>
