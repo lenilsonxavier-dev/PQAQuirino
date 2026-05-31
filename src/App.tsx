@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { 
   Palette, Trophy, BookOpen, Star, Menu, X, ArrowRight, Award, 
-  Sparkles, Music, Rocket, Heart, Smile, Sparkle, RefreshCw 
+  Sparkles, Music, Heart, Smile, Sparkle, RefreshCw 
 } from "lucide-react";
 import { artworks, initialMissions } from "./data";
 import { Artwork, Mission, UserProfile } from "./types";
@@ -112,9 +112,13 @@ const WelcomeScreen = ({ onRegister }: { onRegister: (name: string, avatar: { em
         <div className="absolute top-0 left-0 w-full h-4 bg-orange-500 animate-pulse" />
         
         <div className="space-y-3">
-          <div className="text-7xl animate-bounce">🎨🚀✨</div>
+          <div className="flex justify-center items-center gap-3 text-7xl animate-bounce">
+            <span>🎨</span>
+            <img src="https://i.imgur.com/EqHzrZ1.jpeg" alt="Abaporu" className="w-16 h-16 rounded-full border-4 border-yellow-350 shadow object-cover" referrerPolicy="no-referrer" />
+            <span>✨</span>
+          </div>
           <h1 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tight leading-tight uppercase">
-            QUERIDO PEQUENO ARTISTA!
+            Olá, Artista!
           </h1>
           <p className="text-gray-500 text-lg md:text-xl font-bold leading-tight max-w-md mx-auto">
             Seja muito bem-vindo ao mundo mágico das tradições, teatros e danças brasileiras!
@@ -178,7 +182,10 @@ const WelcomeScreen = ({ onRegister }: { onRegister: (name: string, avatar: { em
             type="submit"
             className="w-full bg-orange-500 font-black text-2xl text-white py-6 rounded-[32px] hover:bg-orange-600 transition-all shadow-[0_10px_0_0_#9a3412] active:translate-y-1 active:shadow-none mb-4 flex items-center justify-center gap-3 mt-4"
           >
-            🚀 ENTRAR NO MUNDO MÁGICO!
+            <div className="flex items-center justify-center gap-2.5">
+              <img src="https://i.imgur.com/EqHzrZ1.jpeg" alt="Abaporu" className="w-8 h-8 rounded-full border-2 border-white object-cover" referrerPolicy="no-referrer" />
+              <span>ENTRAR NO MUNDO MÁGICO!</span>
+            </div>
           </button>
         </form>
       </motion.div>
@@ -195,7 +202,7 @@ const Dashboard = ({ profile, onReset }: { profile: ExtendedProfile; onReset: ()
       {/* Dynamic customizable Header depending on student color preferences */}
       <header className={`bg-linear-to-r ${customGrad.split(" ")[0]} ${customGrad.split(" ")[1]} rounded-[40px] p-8 md:p-12 text-white shadow-xl relative overflow-hidden`}>
         <div className="absolute top-[-20px] right-[-20px] opacity-25">
-          <Rocket className="w-56 h-56 rotate-12" />
+          <img src="https://i.imgur.com/EqHzrZ1.jpeg" alt="Abaporu" className="w-56 h-56 rounded-full rotate-12 object-cover border-4 border-white" referrerPolicy="no-referrer" />
         </div>
         <div className="max-w-3xl relative z-10 space-y-4">
           <div className="flex items-center gap-3 flex-wrap">
@@ -212,7 +219,7 @@ const Dashboard = ({ profile, onReset }: { profile: ExtendedProfile; onReset: ()
               Estudar Galeria <Palette className="w-5 h-5" />
             </Link>
             <Link to="/missions" className="bg-orange-500 hover:bg-orange-600 text-white border-b-4 border-orange-700 px-8 py-4 rounded-2xl font-black text-lg hover:scale-105 transition-all flex items-center gap-2 shadow-lg">
-              Aventurar-se no Painel <Rocket className="w-5 h-5" />
+              Aventurar-se no Painel <img src="https://i.imgur.com/EqHzrZ1.jpeg" alt="Abaporu" className="w-6 h-6 rounded-full object-cover border-2 border-white shrink-0 shadow-sm" referrerPolicy="no-referrer" />
             </Link>
             <button 
               onClick={onReset}
@@ -333,7 +340,7 @@ const Dashboard = ({ profile, onReset }: { profile: ExtendedProfile; onReset: ()
                     <p className="text-gray-500 font-bold text-base mb-6 leading-snug">{mission.description}</p>
                   </div>
                   <Link to={`/artwork/${artwork?.id}`} className="bg-orange-500 text-white font-black py-3.5 px-6 rounded-2xl text-center hover:bg-orange-600 transition-all flex items-center justify-center gap-2 shadow-md">
-                    Descobrir! <Rocket className="w-5 h-5" />
+                    Descobrir! <img src="https://i.imgur.com/EqHzrZ1.jpeg" alt="Abaporu" className="w-6 h-6 rounded-full object-cover border border-white shrink-0 shadow-sm" referrerPolicy="no-referrer" />
                   </Link>
                 </div>
               </motion.div>
@@ -374,7 +381,7 @@ const Gallery = () => (
               />
               <div className="absolute inset-0 bg-linear-to-t from-orange-600/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-8">
                 <span className="text-white font-black text-xl flex items-center gap-3">
-                  Vamos jogar! <Rocket className="w-6 h-6 animate-bounce" />
+                  Vamos jogar! <img src="https://i.imgur.com/EqHzrZ1.jpeg" alt="Abaporu" className="w-6 h-6 rounded-full object-cover border-2 border-white animate-bounce shrink-0" referrerPolicy="no-referrer" />
                 </span>
               </div>
             </div>
@@ -425,20 +432,21 @@ export default function App() {
   };
 
   const handleReset = () => {
-    if (window.confirm("Quer trocar o Pequeno Artista ou criar novo personagem?")) {
-      setProfile({
-        uid: "pequeno-artista",
-        displayName: "",
-        points: 0,
-        level: 1,
-        completedMissions: [],
-        certificates: [],
-        avatar: "🦊",
-        avatarName: "Raposa Pintora",
-        favColor: "orange",
-        isCreated: false
-      });
-    }
+    const freshProfile = {
+      uid: "pequeno-artista",
+      displayName: "",
+      points: 0,
+      level: 1,
+      completedMissions: [],
+      certificates: [],
+      avatar: "🦊",
+      avatarName: "Raposa Pintora",
+      favColor: "orange",
+      isCreated: false
+    };
+    localStorage.setItem('artedu_profile_extended', JSON.stringify(freshProfile));
+    setProfile(freshProfile);
+    window.location.href = "/";
   };
 
   const addPoints = (amount: number) => {

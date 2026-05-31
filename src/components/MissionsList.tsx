@@ -1,6 +1,6 @@
 import { artworks, initialMissions } from "../data";
 import { Link } from "react-router-dom";
-import { Trophy, CheckCircle2, Lock, ArrowRight, Rocket, Star } from "lucide-react";
+import { Trophy, CheckCircle2, Lock, ArrowRight, Star } from "lucide-react";
 import { motion } from "motion/react";
 import ArtImage from "./ArtImage";
 
@@ -67,7 +67,7 @@ export default function MissionsList({ completedMissions = [] }: MissionsListPro
                       to={`/artwork/${artwork?.id}`}
                       className="bg-orange-500 text-white px-10 py-4 rounded-2xl font-black text-xl hover:bg-orange-600 transition-all flex items-center gap-3 shadow-xl hover:scale-105 active:scale-95 w-full sm:w-auto justify-center"
                     >
-                      JOGAR <Rocket className="w-6 h-6 animate-pulse" />
+                      JOGAR <img src="https://i.imgur.com/EqHzrZ1.jpeg" alt="Abaporu" className="w-6 h-6 rounded-full object-cover border-2 border-white animate-pulse shrink-0" referrerPolicy="no-referrer" />
                     </Link>
                   )}
                 </div>
