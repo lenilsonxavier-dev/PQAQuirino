@@ -103,33 +103,33 @@ const WelcomeScreen = ({ onRegister }: { onRegister: (name: string, avatar: { em
   };
 
   return (
-    <div className="max-w-2xl mx-auto py-12 px-4">
+    <div className="max-w-5xl mx-auto py-4 px-4">
       <motion.div 
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        className="bg-white rounded-[50px] p-8 md:p-14 shadow-2xl border-8 border-yellow-300 relative overflow-hidden text-center space-y-8"
+        className="bg-white rounded-[32px] p-6 md:p-10 shadow-2xl border-6 border-yellow-300 relative overflow-hidden text-center space-y-6"
       >
-        <div className="absolute top-0 left-0 w-full h-4 bg-orange-500 animate-pulse" />
+        <div className="absolute top-0 left-0 w-full h-3 bg-orange-500 animate-pulse" />
         
-        <div className="space-y-3">
-          <div className="flex justify-center items-center gap-3 text-7xl animate-bounce">
+        <div className="space-y-2">
+          <div className="flex justify-center items-center gap-3 text-5xl animate-bounce">
             <span>🎨</span>
-            <img src="https://i.imgur.com/EqHzrZ1.jpeg" alt="Abaporu" className="w-16 h-16 rounded-full border-4 border-yellow-350 shadow object-cover" referrerPolicy="no-referrer" />
+            <img src="https://i.imgur.com/EqHzrZ1.jpeg" alt="Abaporu" className="w-12 h-12 rounded-full border-4 border-yellow-350 shadow object-cover" referrerPolicy="no-referrer" />
             <span>✨</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tight leading-tight uppercase">
+          <h1 className="text-3xl md:text-4xl font-black text-gray-900 tracking-tight leading-tight uppercase">
             Olá, Artista!
           </h1>
-          <p className="text-gray-500 text-lg md:text-xl font-bold leading-tight max-w-md mx-auto">
+          <p className="text-gray-500 text-sm md:text-base font-bold leading-tight max-w-lg mx-auto">
             Seja muito bem-vindo ao mundo mágico das tradições, teatros e danças brasileiras!
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-8 text-left">
+        <form onSubmit={handleSubmit} className="space-y-5 text-left">
           {/* 1. Name input */}
-          <div className="space-y-3">
-            <label className="block text-xl font-black text-gray-800 flex items-center gap-1.5 uppercase">
-              <Smile className="text-orange-500" /> 1. Qual é o seu nome?
+          <div className="space-y-2">
+            <label className="block text-base font-black text-gray-800 flex items-center gap-1.5 uppercase">
+              <Smile className="text-orange-500 w-5 h-5" /> 1. Qual é o seu nome?
             </label>
             <input 
               type="text"
@@ -137,42 +137,44 @@ const WelcomeScreen = ({ onRegister }: { onRegister: (name: string, avatar: { em
               value={typedName}
               onChange={(e) => setTypedName(e.target.value)}
               placeholder="Digite seu nome ou apelido alegre..."
-              className="w-full text-xl font-black bg-yellow-50 px-6 py-5 rounded-[24px] border-4 border-yellow-200 outline-none text-orange-900 placeholder-amber-900/40 focus:border-orange-500 transition-all text-center sm:text-left"
+              className="w-full text-lg font-black bg-yellow-50 px-5 py-3.5 rounded-[20px] border-2 border-yellow-250 outline-none text-orange-900 placeholder-amber-900/40 focus:border-orange-500 transition-all text-center sm:text-left animate-fade-in"
             />
           </div>
 
           {/* 2. Choose Avatar */}
-          <div className="space-y-3">
-            <label className="block text-xl font-black text-gray-800 flex items-center gap-1.5 uppercase">
-              <Sparkles className="text-orange-400" /> 2. Escolha seu Mascote Guardião:
+          <div className="space-y-2">
+            <label className="block text-base font-black text-gray-800 flex items-center gap-1.5 uppercase">
+              <Sparkles className="text-orange-400 w-5 h-5" /> 2. Escolha seu Mascote Guardião:
             </label>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
               {avatarsList.map((av, idx) => (
                 <button
                   type="button"
                   key={idx}
                   onClick={() => setSelectedAvatarIdx(idx)}
-                  className={`p-4 rounded-2xl border-4 transition-all flex flex-col items-center justify-center cursor-pointer ${selectedAvatarIdx === idx ? "border-orange-500 bg-orange-50 scale-102" : "border-gray-50 bg-gray-50 hover:border-orange-200 text-gray-600"}`}
+                  className={`p-2 py-3.5 rounded-[20px] border-3 transition-all flex flex-col items-center justify-center cursor-pointer ${selectedAvatarIdx === idx ? "border-orange-500 bg-orange-50 scale-102" : "border-gray-100 bg-gray-50 hover:border-orange-200 text-gray-600"}`}
                 >
-                  <span className="text-4xl block mb-2">{av.emoji}</span>
-                  <span className="text-[10px] font-black uppercase text-center leading-tight">{av.name}</span>
+                  <span className="text-3xl block mb-1">{av.emoji}</span>
+                  <span className="text-[8px] font-black uppercase text-center leading-tight tracking-tighter select-none">
+                    {av.name.split(" ")[0]}<br/>{av.name.split(" ")[1] || ""}
+                  </span>
                 </button>
               ))}
             </div>
           </div>
 
           {/* 3. Favorite Color selection */}
-          <div className="space-y-3">
-            <label className="block text-xl font-black text-gray-800 flex items-center gap-1.5 uppercase">
-              <Palette className="text-orange-500" /> 3. Escolha sua cor de fundo:
+          <div className="space-y-2">
+            <label className="block text-base font-black text-gray-800 flex items-center gap-1.5 uppercase">
+              <Palette className="text-orange-500 w-5 h-5" /> 3. Escolha sua cor de fundo:
             </label>
-            <div className="flex flex-wrap justify-center sm:justify-start gap-4">
+            <div className="flex flex-wrap justify-center sm:justify-start gap-3">
               {Object.keys(colorGradients).map((col) => (
                 <button
                   type="button"
                   key={col}
                   onClick={() => setSelectedColor(col)}
-                  className={`w-12 h-12 rounded-full border-4 cursor-pointer transition-all ${col === "orange" ? "bg-orange-500" : col === "pink" ? "bg-pink-500" : col === "yellow" ? "bg-yellow-400" : col === "emerald" ? "bg-emerald-500" : col === "sky" ? "bg-sky-500" : "bg-purple-500"} ${selectedColor === col ? "border-black scale-110" : "border-white"}`}
+                  className={`w-9 h-9 rounded-full border-3 cursor-pointer transition-all ${col === "orange" ? "bg-orange-500" : col === "pink" ? "bg-pink-500" : col === "yellow" ? "bg-yellow-400" : col === "emerald" ? "bg-emerald-500" : col === "sky" ? "bg-sky-500" : "bg-purple-500"} ${selectedColor === col ? "border-black scale-110 shadow-md" : "border-white shadow-sm"}`}
                 />
               ))}
             </div>
@@ -180,10 +182,10 @@ const WelcomeScreen = ({ onRegister }: { onRegister: (name: string, avatar: { em
 
           <button
             type="submit"
-            className="w-full bg-orange-500 font-black text-2xl text-white py-6 rounded-[32px] hover:bg-orange-600 transition-all shadow-[0_10px_0_0_#9a3412] active:translate-y-1 active:shadow-none mb-4 flex items-center justify-center gap-3 mt-4"
+            className="w-full bg-orange-500 font-black text-xl text-white py-4.5 rounded-[28px] hover:bg-orange-600 transition-all shadow-[0_6px_0_0_#9a3412] active:translate-y-1 active:shadow-none mb-2 flex items-center justify-center gap-3 mt-4"
           >
-            <div className="flex items-center justify-center gap-2.5">
-              <img src="https://i.imgur.com/EqHzrZ1.jpeg" alt="Abaporu" className="w-8 h-8 rounded-full border-2 border-white object-cover" referrerPolicy="no-referrer" />
+            <div className="flex items-center justify-center gap-2">
+              <img src="https://i.imgur.com/EqHzrZ1.jpeg" alt="Abaporu" className="w-7 h-7 rounded-full border-2 border-white object-cover" referrerPolicy="no-referrer" />
               <span>ENTRAR NO MUNDO MÁGICO!</span>
             </div>
           </button>
@@ -198,38 +200,38 @@ const Dashboard = ({ profile, onReset }: { profile: ExtendedProfile; onReset: ()
   const customGrad = colorGradients[profile.favColor] || colorGradients.orange;
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-6">
       {/* Dynamic customizable Header depending on student color preferences */}
-      <header className={`bg-linear-to-r ${customGrad.split(" ")[0]} ${customGrad.split(" ")[1]} rounded-[40px] p-8 md:p-12 text-white shadow-xl relative overflow-hidden`}>
-        <div className="absolute top-[-20px] right-[-20px] opacity-25">
-          <img src="https://i.imgur.com/EqHzrZ1.jpeg" alt="Abaporu" className="w-56 h-56 rounded-full rotate-12 object-cover border-4 border-white" referrerPolicy="no-referrer" />
+      <header className={`bg-linear-to-r ${customGrad.split(" ")[0]} ${customGrad.split(" ")[1]} rounded-[28px] p-5 md:p-7 text-white shadow-lg relative overflow-hidden`}>
+        <div className="absolute top-[-20px] right-[-20px] opacity-15">
+          <img src="https://i.imgur.com/EqHzrZ1.jpeg" alt="Abaporu" className="w-40 h-40 rounded-full rotate-12 object-cover border-4 border-white" referrerPolicy="no-referrer" />
         </div>
-        <div className="max-w-3xl relative z-10 space-y-4">
-          <div className="flex items-center gap-3 flex-wrap">
-            <span className="text-6xl animate-bounce shrink-0">{profile.avatar}</span>
-            <h1 className="text-4xl md:text-5xl font-black drop-shadow-md leading-tight">
+        <div className="max-w-4xl relative z-10 space-y-3">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-4xl md:text-5xl animate-bounce shrink-0">{profile.avatar}</span>
+            <h1 className="text-2xl md:text-3xl font-black drop-shadow-md leading-tight">
               Oi, {profile.displayName}!
             </h1>
           </div>
-          <p className="text-white/90 text-lg md:text-xl font-bold max-w-xl">
-            Sua jornada artística está incrível! Você é um magnífico <span className="underline font-black">{profile.avatarName}</span> e já tem <span className="bg-white/20 px-3 py-1 rounded-full text-yellow-300 font-extrabold">{profile.points} estrelas</span>!
+          <p className="text-white/90 text-sm md:text-base font-bold max-w-2xl">
+            Sua jornada artística está incrível! Você é um magnífico <span className="underline font-black">{profile.avatarName}</span> e já tem <span className="bg-white/20 px-2.5 py-0.5 rounded-full text-yellow-250 font-extrabold">{profile.points} estrelas</span>!
           </p>
-          <div className="flex flex-wrap gap-4 pt-4">
-            <Link to="/gallery" className="bg-white text-orange-600 px-8 py-4 rounded-2xl font-black text-lg hover:scale-105 transition-all flex items-center gap-2 shadow-lg">
-              Estudar Galeria <Palette className="w-5 h-5" />
+          <div className="flex flex-wrap gap-2.5 pt-2">
+            <Link to="/gallery" className="bg-white text-orange-600 px-5 py-2.5 rounded-xl font-black text-sm hover:scale-102 transition-all flex items-center gap-1.5 shadow-md">
+              Estudar Galeria <Palette className="w-4 h-4" />
             </Link>
-            <Link to="/missions" className="bg-orange-500 hover:bg-orange-600 text-white border-b-4 border-orange-700 px-8 py-4 rounded-2xl font-black text-lg hover:scale-105 transition-all flex items-center gap-2 shadow-lg">
-              Aventurar-se no Painel <img src="https://i.imgur.com/EqHzrZ1.jpeg" alt="Abaporu" className="w-6 h-6 rounded-full object-cover border-2 border-white shrink-0 shadow-sm" referrerPolicy="no-referrer" />
+            <Link to="/missions" className="bg-orange-500 hover:bg-orange-600 text-white border-b-2 border-orange-750 px-5 py-2.5 rounded-xl font-black text-sm hover:scale-102 transition-all flex items-center gap-1.5 shadow-md">
+              Aventurar-se no Painel <img src="https://i.imgur.com/EqHzrZ1.jpeg" alt="Abaporu" className="w-5 h-5 rounded-full object-cover border border-white shrink-0 shadow-xs" referrerPolicy="no-referrer" />
             </Link>
             <button 
               onClick={onReset}
-              className="bg-purple-500 hover:bg-purple-600 border-b-4 border-purple-700 text-white px-8 py-4 rounded-2xl font-black text-lg hover:scale-105 transition-all flex items-center gap-2 shadow-lg cursor-pointer"
+              className="bg-purple-500 hover:bg-purple-600 border-b-2 border-purple-750 text-white px-5 py-2.5 rounded-xl font-black text-sm hover:scale-102 transition-all flex items-center gap-1.5 shadow-md cursor-pointer"
             >
-              <RefreshCw className="w-5 h-5 animate-spin" style={{ animationDuration: '6s' }} /> Voltar para o Cadastro!
+              <RefreshCw className="w-4 h-4 animate-spin" style={{ animationDuration: '8s' }} /> Voltar para o Cadastro!
             </button>
             {profile.points >= 150 && (
-              <Link to="/certificate" className="bg-green-500 text-white border-b-4 border-green-700 px-8 py-4 rounded-2xl font-black text-lg hover:scale-105 transition-all flex items-center gap-2 shadow-lg">
-                <Award className="w-6 h-6 animate-pulse" /> Baixar Meu Prêmio!
+              <Link to="/certificate" className="bg-green-500 text-white border-b-2 border-green-750 px-5 py-2.5 rounded-xl font-black text-sm hover:scale-102 transition-all flex items-center gap-1.5 shadow-md">
+                <Award className="w-4 h-4 animate-pulse" /> Baixar Prêmio!
               </Link>
             )}
           </div>
@@ -237,91 +239,91 @@ const Dashboard = ({ profile, onReset }: { profile: ExtendedProfile; onReset: ()
       </header>
 
       {/* Main Children Directory of Features (The Grid) */}
-      <section className="space-y-6">
-        <h2 className="text-3xl font-black text-gray-800 flex items-center gap-2">
-          <Sparkle className="text-yellow-500 fill-current w-7 h-7" /> Atividades do Quirino
+      <section className="space-y-4">
+        <h2 className="text-2xl font-black text-gray-800 flex items-center gap-1.5">
+          <Sparkle className="text-yellow-500 fill-current w-5 h-5" /> Atividades do Quirino
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {/* 1. Galeria */}
-          <Link to="/gallery" className="bg-white border-4 border-gray-100 hover:border-orange-300 rounded-[32px] p-8 shadow-md transition-all flex flex-col gap-4 text-center items-center group">
-            <div className="w-16 h-16 bg-orange-100 rounded-[20px] flex items-center justify-center text-4xl group-hover:scale-110 transition-transform">🎨</div>
+          <Link to="/gallery" className="bg-white border-2 border-gray-150/70 hover:border-orange-300 rounded-[24px] p-5 shadow-sm transition-all flex flex-col gap-3 text-center items-center group">
+            <div className="w-12 h-12 bg-orange-100 rounded-[14px] flex items-center justify-center text-3xl group-hover:scale-105 transition-transform">🎨</div>
             <div>
-              <h3 className="text-2xl font-black text-gray-800">Caminho das Cores</h3>
-              <p className="text-gray-500 font-bold mt-1">Conheça as obras famosas, Tarsila, Van Gogh e muito mais!</p>
+              <h3 className="text-lg sm:text-xl font-black text-gray-800 leading-tight">Caminho das Cores</h3>
+              <p className="text-gray-500 text-xs font-bold mt-1 leading-snug">Conheça as obras famosas, Tarsila, Van Gogh e muito mais!</p>
             </div>
-            <span className="text-orange-500 font-black text-sm flex items-center gap-1 mt-auto">Explorar Galeria <ArrowRight className="w-4 h-4" /></span>
+            <span className="text-orange-500 font-black text-xs flex items-center gap-0.5 mt-auto">Explorar Galeria <ArrowRight className="w-3.5 h-3.5" /></span>
           </Link>
 
           {/* 2. Missões */}
-          <Link to="/missions" className="bg-white border-4 border-gray-100 hover:border-orange-300 rounded-[32px] p-8 shadow-md transition-all flex flex-col gap-4 text-center items-center group">
-            <div className="w-16 h-16 bg-yellow-100 rounded-[20px] flex items-center justify-center text-4xl group-hover:scale-110 transition-transform">🗺️</div>
+          <Link to="/missions" className="bg-white border-2 border-gray-150/70 hover:border-orange-300 rounded-[24px] p-5 shadow-sm transition-all flex flex-col gap-3 text-center items-center group">
+            <div className="w-12 h-12 bg-yellow-100 rounded-[14px] flex items-center justify-center text-3xl group-hover:scale-105 transition-transform">🗺️</div>
             <div>
-              <h3 className="text-2xl font-black text-gray-800">Mapa de Missões</h3>
-              <p className="text-gray-500 font-bold mt-1">Solte pipas virtuais, brinque com o boizinho e complete missões!</p>
+              <h3 className="text-lg sm:text-xl font-black text-gray-800 leading-tight">Mapa de Missões</h3>
+              <p className="text-gray-500 text-xs font-bold mt-1 leading-snug">Solte pipas virtuais, brinque com o boizinho e complete missões!</p>
             </div>
-            <span className="text-orange-500 font-black text-sm flex items-center gap-1 mt-auto">Ir para o Mapa <ArrowRight className="w-4 h-4" /></span>
+            <span className="text-orange-500 font-black text-xs flex items-center gap-0.5 mt-auto">Ir para o Mapa <ArrowRight className="w-3.5 h-3.5" /></span>
           </Link>
 
           {/* 3. Quizzes */}
-          <Link to="/quizzes" className="bg-white border-4 border-gray-100 hover:border-orange-300 rounded-[32px] p-8 shadow-md transition-all flex flex-col gap-4 text-center items-center group">
-            <div className="w-16 h-16 bg-blue-100 rounded-[20px] flex items-center justify-center text-4xl group-hover:scale-110 transition-transform">🧠</div>
+          <Link to="/quizzes" className="bg-white border-2 border-gray-150/70 hover:border-orange-300 rounded-[24px] p-5 shadow-sm transition-all flex flex-col gap-3 text-center items-center group">
+            <div className="w-12 h-12 bg-blue-100 rounded-[14px] flex items-center justify-center text-3xl group-hover:scale-105 transition-transform">🧠</div>
             <div>
-              <h3 className="text-2xl font-black text-gray-800">Super Quizzes</h3>
-              <p className="text-gray-500 font-bold mt-1">Seja coroado rei ou rainha do quiz do Boi e descobridores de arte!</p>
+              <h3 className="text-lg sm:text-xl font-black text-gray-800 leading-tight">Super Quizzes</h3>
+              <p className="text-gray-500 text-xs font-bold mt-1 leading-snug">Seja coroado rei ou rainha do quiz do Boi e descobridores de arte!</p>
             </div>
-            <span className="text-orange-500 font-black text-sm flex items-center gap-1 mt-auto">Abrir Quizzes <ArrowRight className="w-4 h-4" /></span>
+            <span className="text-orange-500 font-black text-xs flex items-center gap-0.5 mt-auto">Abrir Quizzes <ArrowRight className="w-3.5 h-3.5" /></span>
           </Link>
 
           {/* 4. História da Arte */}
-          <Link to="/history" className="bg-white border-4 border-gray-100 hover:border-orange-300 rounded-[32px] p-8 shadow-md transition-all flex flex-col gap-4 text-center items-center group">
-            <div className="w-16 h-16 bg-pink-100 rounded-[20px] flex items-center justify-center text-4xl group-hover:scale-110 transition-transform">📚</div>
+          <Link to="/history" className="bg-white border-2 border-gray-150/70 hover:border-orange-300 rounded-[24px] p-5 shadow-sm transition-all flex flex-col gap-3 text-center items-center group">
+            <div className="w-12 h-12 bg-pink-100 rounded-[14px] flex items-center justify-center text-3xl group-hover:scale-105 transition-transform">📚</div>
             <div>
-              <h3 className="text-2xl font-black text-gray-800">Histórias Curtas</h3>
-              <p className="text-gray-500 font-bold mt-1">História da arte resumida de forma super leve e divertida para ler.</p>
+              <h3 className="text-lg sm:text-xl font-black text-gray-800 leading-tight">Histórias Curtas</h3>
+              <p className="text-gray-500 text-xs font-bold mt-1 leading-snug">História da arte resumida de forma super leve e divertida para ler.</p>
             </div>
-            <span className="text-orange-500 font-black text-sm flex items-center gap-1 mt-auto">Ler Contos <ArrowRight className="w-4 h-4" /></span>
+            <span className="text-orange-500 font-black text-xs flex items-center gap-0.5 mt-auto">Ler Contos <ArrowRight className="w-3.5 h-3.5" /></span>
           </Link>
 
           {/* 5. Dança e Teatro */}
-          <Link to="/dancetheatre" className="bg-white border-4 border-gray-100 hover:border-orange-300 rounded-[32px] p-8 shadow-md transition-all flex flex-col gap-4 text-center items-center group">
-            <div className="w-16 h-16 bg-emerald-100 rounded-[20px] flex items-center justify-center text-4xl group-hover:scale-110 transition-transform">🎭</div>
+          <Link to="/dancetheatre" className="bg-white border-2 border-gray-150/70 hover:border-orange-300 rounded-[24px] p-5 shadow-sm transition-all flex flex-col gap-3 text-center items-center group">
+            <div className="w-12 h-12 bg-emerald-100 rounded-[14px] flex items-center justify-center text-3xl group-hover:scale-105 transition-transform">🎭</div>
             <div>
-              <h3 className="text-2xl font-black text-gray-800">Dança e Teatro</h3>
-              <p className="text-gray-500 font-bold mt-1">Brinque com o boi, coco de roda, cavalo marinho e monte seu palco de folia!</p>
+              <h3 className="text-lg sm:text-xl font-black text-gray-800 leading-tight">Dança e Teatro</h3>
+              <p className="text-gray-500 text-xs font-bold mt-1 leading-snug">Brinque com o boi, coco de roda, cavalo marinho e monte seu palco de folia!</p>
             </div>
-            <span className="text-orange-500 font-black text-sm flex items-center gap-1 mt-auto">Abrir o Palco <ArrowRight className="w-4 h-4" /></span>
+            <span className="text-orange-500 font-black text-xs flex items-center gap-0.5 mt-auto">Abrir o Palco <ArrowRight className="w-3.5 h-3.5" /></span>
           </Link>
 
           {/* 6. Nossa Aulas */}
-          <Link to="/classes" className="bg-white border-4 border-gray-100 hover:border-orange-300 rounded-[32px] p-8 shadow-md transition-all flex flex-col gap-4 text-center items-center group">
-            <div className="w-16 h-16 bg-neutral-100 rounded-[20px] flex items-center justify-center text-4xl group-hover:scale-110 transition-transform">🎒</div>
+          <Link to="/classes" className="bg-white border-2 border-gray-150/70 hover:border-orange-300 rounded-[24px] p-5 shadow-sm transition-all flex flex-col gap-3 text-center items-center group">
+            <div className="w-12 h-12 bg-neutral-100 rounded-[14px] flex items-center justify-center text-3xl group-hover:scale-105 transition-transform">🎒</div>
             <div>
-              <h3 className="text-2xl font-black text-gray-800">Nossas Aulas</h3>
-              <p className="text-gray-500 font-bold mt-1">Leia as principais matérias de artes dadas pelo seu amado professor!</p>
+              <h3 className="text-lg sm:text-xl font-black text-gray-800 leading-tight">Nossas Aulas</h3>
+              <p className="text-gray-500 text-xs font-bold mt-1 leading-snug">Leia as principais matérias de artes dadas pelo seu amado professor!</p>
             </div>
-            <span className="text-orange-500 font-black text-sm flex items-center gap-1 mt-auto">Estudar Aulas <ArrowRight className="w-4 h-4" /></span>
+            <span className="text-orange-500 font-black text-xs flex items-center gap-0.5 mt-auto">Estudar Aulas <ArrowRight className="w-3.5 h-3.5" /></span>
           </Link>
         </div>
       </section>
 
       {/* Featured Missions section */}
-      <section className="space-y-6">
+      <section className="space-y-4">
         <div className="flex justify-between items-end">
-          <h2 className="text-3xl font-black text-gray-800 flex items-center gap-2">
-            <Trophy className="w-8 h-8 text-yellow-500" /> Destaque de Aventuras
+          <h2 className="text-2xl font-black text-gray-800 flex items-center gap-1.5">
+            <Trophy className="w-6 h-6 text-yellow-500" /> Destaque de Aventuras
           </h2>
-          <Link to="/missions" className="text-orange-500 font-black hover:underline">Ver tudo</Link>
+          <Link to="/missions" className="text-orange-500 font-black text-sm hover:underline">Ver tudo</Link>
         </div>
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 gap-6">
           {initialMissions.slice(0, 2).map((mission) => {
             const artwork = artworks.find(a => a.id === mission.artworkId);
             return (
               <motion.div 
                 key={mission.id}
-                whileHover={{ y: -8, scale: 1.02 }}
-                className="bg-white border-4 border-gray-100 rounded-[32px] p-8 shadow-md hover:border-orange-200 transition-all flex flex-col sm:flex-row gap-8"
+                whileHover={{ y: -4, scale: 1.01 }}
+                className="bg-white border-2 border-gray-150/70 rounded-[24px] p-5 shadow-sm hover:border-orange-200 transition-all flex flex-col sm:flex-row gap-5"
               >
-                <div className="w-32 h-32 rounded-[24px] overflow-hidden shrink-0 border-4 border-yellow-100 shadow-inner bg-yellow-50 flex items-center justify-center">
+                <div className="w-24 h-24 rounded-[16px] overflow-hidden shrink-0 border-2 border-yellow-105 shadow-inner bg-yellow-50 flex items-center justify-center">
                   <ArtImage 
                     src={artwork?.imageUrl || ""} 
                     alt={artwork?.title || ""} 
@@ -332,15 +334,15 @@ const Dashboard = ({ profile, onReset }: { profile: ExtendedProfile; onReset: ()
                 </div>
                 <div className="flex-1 flex flex-col justify-between">
                   <div>
-                    <div className="flex justify-between items-start mb-2">
-                      <span className="text-[10px] font-black bg-orange-100 text-orange-600 px-3 py-1 rounded-full uppercase tracking-wider">{mission.type}</span>
-                      <span className="text-lg font-black text-green-500">+{mission.rewardPoints}⭐</span>
+                    <div className="flex justify-between items-start mb-1">
+                      <span className="text-[9px] font-black bg-orange-100 text-orange-600 px-2 py-0.5 rounded-full uppercase tracking-wider">{mission.type}</span>
+                      <span className="text-base font-black text-green-500">+{mission.rewardPoints}⭐</span>
                     </div>
-                    <h3 className="text-2xl font-black text-gray-900 mb-2 leading-tight">{mission.title}</h3>
-                    <p className="text-gray-500 font-bold text-base mb-6 leading-snug">{mission.description}</p>
+                    <h3 className="text-lg font-black text-gray-900 mb-1 leading-tight">{mission.title}</h3>
+                    <p className="text-gray-500 font-bold text-xs mb-3 leading-snug">{mission.description}</p>
                   </div>
-                  <Link to={`/artwork/${artwork?.id}`} className="bg-orange-500 text-white font-black py-3.5 px-6 rounded-2xl text-center hover:bg-orange-600 transition-all flex items-center justify-center gap-2 shadow-md">
-                    Descobrir! <img src="https://i.imgur.com/EqHzrZ1.jpeg" alt="Abaporu" className="w-6 h-6 rounded-full object-cover border border-white shrink-0 shadow-sm" referrerPolicy="no-referrer" />
+                  <Link to={`/artwork/${artwork?.id}`} className="bg-orange-500 text-white font-black py-2 px-4 rounded-xl text-center hover:bg-orange-600 transition-all flex items-center justify-center gap-1.5 shadow-sm text-sm">
+                    Descobrir! <img src="https://i.imgur.com/EqHzrZ1.jpeg" alt="Abaporu" className="w-5 h-5 rounded-full object-cover border border-white shrink-0 shadow-xs" referrerPolicy="no-referrer" />
                   </Link>
                 </div>
               </motion.div>
@@ -481,7 +483,7 @@ export default function App() {
       <div className="min-h-screen bg-gray-50 font-sans text-gray-900 selection:bg-orange-100">
         <Navbar profile={profile} onReset={handleReset} />
         
-        <main className="max-w-7xl mx-auto px-4 py-8">
+        <main className="max-w-7xl mx-auto px-4 py-4 md:py-6">
           <AnimatePresence mode="wait">
             {!profile.isCreated ? (
               <WelcomeScreen onRegister={handleRegister} />
