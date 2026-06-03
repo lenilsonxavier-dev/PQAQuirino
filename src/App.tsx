@@ -103,7 +103,7 @@ const WelcomeScreen = ({ onRegister }: { onRegister: (name: string, avatar: { em
   };
 
   return (
-    <div className="max-w-5xl mx-auto py-4 px-4">
+    <div className="max-w-7xl mx-auto py-4 px-4 w-full">
       <motion.div 
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
@@ -125,70 +125,65 @@ const WelcomeScreen = ({ onRegister }: { onRegister: (name: string, avatar: { em
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-5 text-left">
-          {/* 1. Name input */}
-          <div className="space-y-2">
-            <label className="block text-base font-black text-gray-800 flex items-center gap-1.5 uppercase">
-              <Smile className="text-orange-500 w-5 h-5" /> 1. Qual é o seu nome?
-            </label>
-            <input 
-              type="text"
-              required
-              value={typedName}
-              onChange={(e) => setTypedName(e.target.value)}
-              placeholder="Digite seu nome ou apelido alegre..."
-              className="w-full text-lg font-black bg-yellow-50 px-5 py-3.5 rounded-[20px] border-2 border-yellow-250 outline-none text-orange-900 placeholder-amber-900/40 focus:border-orange-500 transition-all text-center sm:text-left animate-fade-in"
-            />
+        <form onSubmit={handleSubmit} className="space-y-6 text-left">
+          {/* 1. Name input + ENTRE button side-by-side */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-end gap-4 w-full">
+            <div className="flex-1 space-y-2">
+              <label className="block text-base font-black text-gray-800 flex items-center gap-1.5 uppercase">
+                <Smile className="text-orange-500 w-5 h-5" /> 1. Qual é o seu nome?
+              </label>
+              <input 
+                type="text"
+                required
+                value={typedName}
+                onChange={(e) => setTypedName(e.target.value)}
+                placeholder="Digite seu nome ou apelido alegre..."
+                className="w-full text-lg font-black bg-yellow-50 px-5 py-3.5 rounded-[20px] border-2 border-yellow-250 outline-none text-orange-900 placeholder-amber-900/40 focus:border-orange-500 transition-all text-center sm:text-left animate-fade-in"
+              />
+            </div>
+            
+            <button
+              type="submit"
+              className="bg-orange-500 font-black text-lg text-white px-10 py-3.5 h-[58px] rounded-[20px] hover:bg-orange-600 transition-all shadow-[0_5px_0_0_#9a3412] active:translate-y-1 active:shadow-none flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+            >
+              <img src="https://i.imgur.com/EqHzrZ1.jpeg" alt="Abaporu" className="w-6 h-6 rounded-full border border-white object-cover hidden sm:block" referrerPolicy="no-referrer" />
+              <span>ENTRE</span>
+            </button>
           </div>
 
-          {/* 2. Choose Avatar */}
+          {/* Color selection row integrated intuitively under name with no label title */}
+          <div className="flex justify-center sm:justify-start gap-4 py-1">
+            {Object.keys(colorGradients).map((col) => (
+              <button
+                type="button"
+                key={col}
+                onClick={() => setSelectedColor(col)}
+                className={`w-9 h-9 rounded-full border-3 cursor-pointer transition-all ${col === "orange" ? "bg-orange-500" : col === "pink" ? "bg-pink-500" : col === "yellow" ? "bg-yellow-400" : col === "emerald" ? "bg-emerald-500" : col === "sky" ? "bg-sky-500" : "bg-purple-500"} ${selectedColor === col ? "border-black scale-110 shadow-md ring-4 ring-orange-200" : "border-white shadow-sm hover:border-orange-200"}`}
+              />
+            ))}
+          </div>
+
+          {/* 2. Choose Avatar - spacious, original size */}
           <div className="space-y-2">
             <label className="block text-base font-black text-gray-800 flex items-center gap-1.5 uppercase">
               <Sparkles className="text-orange-400 w-5 h-5" /> 2. Escolha seu Mascote Guardião:
             </label>
-            <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
               {avatarsList.map((av, idx) => (
                 <button
                   type="button"
                   key={idx}
                   onClick={() => setSelectedAvatarIdx(idx)}
-                  className={`p-2 py-3.5 rounded-[20px] border-3 transition-all flex flex-col items-center justify-center cursor-pointer ${selectedAvatarIdx === idx ? "border-orange-500 bg-orange-50 scale-102" : "border-gray-100 bg-gray-50 hover:border-orange-200 text-gray-600"}`}
+                  className={`p-4 rounded-[24px] border-4 transition-all flex flex-col items-center justify-center cursor-pointer ${selectedAvatarIdx === idx ? "border-orange-500 bg-orange-50 scale-102 shadow-md" : "border-gray-100 bg-gray-50 hover:border-orange-200 text-gray-600"}`}
                 >
-                  <span className="text-3xl block mb-1">{av.emoji}</span>
-                  <span className="text-[8px] font-black uppercase text-center leading-tight tracking-tighter select-none">
-                    {av.name.split(" ")[0]}<br/>{av.name.split(" ")[1] || ""}
+                  <span className="text-4xl block mb-2">{av.emoji}</span>
+                  <span className="text-xs font-black uppercase text-center leading-tight tracking-tight select-none">
+                    {av.name}
                   </span>
                 </button>
               ))}
             </div>
           </div>
-
-          {/* 3. Favorite Color selection */}
-          <div className="space-y-2">
-            <label className="block text-base font-black text-gray-800 flex items-center gap-1.5 uppercase">
-              <Palette className="text-orange-500 w-5 h-5" /> 3. Escolha sua cor de fundo:
-            </label>
-            <div className="flex flex-wrap justify-center sm:justify-start gap-3">
-              {Object.keys(colorGradients).map((col) => (
-                <button
-                  type="button"
-                  key={col}
-                  onClick={() => setSelectedColor(col)}
-                  className={`w-9 h-9 rounded-full border-3 cursor-pointer transition-all ${col === "orange" ? "bg-orange-500" : col === "pink" ? "bg-pink-500" : col === "yellow" ? "bg-yellow-400" : col === "emerald" ? "bg-emerald-500" : col === "sky" ? "bg-sky-500" : "bg-purple-500"} ${selectedColor === col ? "border-black scale-110 shadow-md" : "border-white shadow-sm"}`}
-                />
-              ))}
-            </div>
-          </div>
-
-          <button
-            type="submit"
-            className="w-full bg-orange-500 font-black text-xl text-white py-4.5 rounded-[28px] hover:bg-orange-600 transition-all shadow-[0_6px_0_0_#9a3412] active:translate-y-1 active:shadow-none mb-2 flex items-center justify-center gap-3 mt-4"
-          >
-            <div className="flex items-center justify-center gap-2">
-              <img src="https://i.imgur.com/EqHzrZ1.jpeg" alt="Abaporu" className="w-7 h-7 rounded-full border-2 border-white object-cover" referrerPolicy="no-referrer" />
-              <span>ENTRAR NO MUNDO MÁGICO!</span>
-            </div>
-          </button>
         </form>
       </motion.div>
     </div>
