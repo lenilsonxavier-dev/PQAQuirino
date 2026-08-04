@@ -1,9 +1,12 @@
 import { useState } from "react";
 import { quizzes, artworks } from "../data";
-import { Trophy, CheckCircle2, XCircle, ArrowRight, Play, Star, Sparkles, Puzzle } from "lucide-react";
+import { Trophy, CheckCircle2, XCircle, ArrowRight, Play, Star, Sparkles, Puzzle, Heart, Palette, Globe } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { Link } from "react-router-dom";
 import PuzzleGame from "./PuzzleGame";
+import TicTacToeGame from "./TicTacToeGame";
+import ColorLabGame from "./ColorLabGame";
+import UniversalArtQuiz from "./UniversalArtQuiz";
 
 interface QuizzesSectionProps {
   points: number;
@@ -11,7 +14,7 @@ interface QuizzesSectionProps {
 }
 
 export default function QuizzesSection({ points, onAddPoints }: QuizzesSectionProps) {
-  const [activeTab, setActiveTab] = useState<"quiz" | "puzzle">("quiz");
+  const [activeTab, setActiveTab] = useState<"universal" | "quiz" | "puzzle" | "tictactoe" | "colorlab">("universal");
   const [selectedQuizId, setSelectedQuizId] = useState<string | null>(null);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
@@ -58,21 +61,31 @@ export default function QuizzesSection({ points, onAddPoints }: QuizzesSectionPr
 
   return (
     <div className="max-w-5xl mx-auto pb-20 space-y-6">
-      {/* Top Navigation Tabs for Quizzes & Puzzles */}
-      <div className="flex justify-center gap-3 p-1.5 bg-yellow-100/80 backdrop-blur-md rounded-2xl max-w-md mx-auto border border-yellow-200 shadow-sm">
+      {/* Top Navigation Tabs for Quizzes, Universal Art Quiz, Puzzles, Tic-Tac-Toe & Color Lab */}
+      <div className="flex flex-wrap justify-center gap-2 md:gap-3 p-1.5 bg-yellow-100/80 backdrop-blur-md rounded-2xl max-w-3xl mx-auto border border-yellow-200 shadow-sm">
+        <button
+          onClick={() => { setActiveTab("universal"); setSelectedQuizId(null); }}
+          className={`flex-1 min-w-[130px] py-3 px-3 md:px-4 rounded-xl font-black text-xs md:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+            activeTab === "universal"
+              ? "bg-orange-500 text-white shadow-md scale-102"
+              : "text-amber-900 hover:bg-yellow-200/60"
+          }`}
+        >
+          <Globe className="w-4 h-4 text-yellow-300" /> Arte Universal 🎨
+        </button>
         <button
           onClick={() => { setActiveTab("quiz"); setSelectedQuizId(null); }}
-          className={`flex-1 py-3 px-4 rounded-xl font-black text-sm transition-all flex items-center justify-center gap-2 cursor-pointer ${
+          className={`flex-1 min-w-[100px] py-3 px-3 md:px-4 rounded-xl font-black text-xs md:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
             activeTab === "quiz"
               ? "bg-orange-500 text-white shadow-md scale-102"
               : "text-amber-900 hover:bg-yellow-200/60"
           }`}
         >
-          <span>🧠</span> Quizzes das Artes
+          <span>🧠</span> Outros Quizzes
         </button>
         <button
           onClick={() => { setActiveTab("puzzle"); setSelectedQuizId(null); }}
-          className={`flex-1 py-3 px-4 rounded-xl font-black text-sm transition-all flex items-center justify-center gap-2 cursor-pointer ${
+          className={`flex-1 min-w-[120px] py-3 px-3 md:px-4 rounded-xl font-black text-xs md:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
             activeTab === "puzzle"
               ? "bg-orange-500 text-white shadow-md scale-102"
               : "text-amber-900 hover:bg-yellow-200/60"
@@ -80,10 +93,36 @@ export default function QuizzesSection({ points, onAddPoints }: QuizzesSectionPr
         >
           <Puzzle className="w-4 h-4 text-yellow-200" /> Quebra-Cabeças
         </button>
+        <button
+          onClick={() => { setActiveTab("tictactoe"); setSelectedQuizId(null); }}
+          className={`flex-1 min-w-[120px] py-3 px-3 md:px-4 rounded-xl font-black text-xs md:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+            activeTab === "tictactoe"
+              ? "bg-orange-500 text-white shadow-md scale-102"
+              : "text-amber-900 hover:bg-yellow-200/60"
+          }`}
+        >
+          <Heart className="w-4 h-4 text-pink-300 fill-current" /> Jogo da Velha
+        </button>
+        <button
+          onClick={() => { setActiveTab("colorlab"); setSelectedQuizId(null); }}
+          className={`flex-1 min-w-[130px] py-3 px-3 md:px-4 rounded-xl font-black text-xs md:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+            activeTab === "colorlab"
+              ? "bg-orange-500 text-white shadow-md scale-102"
+              : "text-amber-900 hover:bg-yellow-200/60"
+          }`}
+        >
+          <Palette className="w-4 h-4 text-yellow-300" /> Lab. de Cores 🧪
+        </button>
       </div>
 
-      {activeTab === "puzzle" ? (
+      {activeTab === "universal" ? (
+        <UniversalArtQuiz onAddPoints={onAddPoints} />
+      ) : activeTab === "puzzle" ? (
         <PuzzleGame onAddPoints={onAddPoints} />
+      ) : activeTab === "tictactoe" ? (
+        <TicTacToeGame onAddPoints={onAddPoints} />
+      ) : activeTab === "colorlab" ? (
+        <ColorLabGame onAddPoints={onAddPoints} />
       ) : (
         <AnimatePresence mode="wait">
           {!selectedQuizId ? (
